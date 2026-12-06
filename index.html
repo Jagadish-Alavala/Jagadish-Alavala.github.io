@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jagadish Alavala | Cricket Analytics and Data Science</title>
+<meta name="description" content="Data scientist building contextual T20 metrics from ball-by-ball data. 7+ years in analytics and forecasting.">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#fff; --ink:#1a1d21; --muted:#5b636d; --line:#e4e1da;
+  --accent:#1f6f4a; --accent-soft:#e6f2ec; --tag:#f1efe9;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121417; --surface:#1a1d21; --ink:#e9e7e2; --muted:#a2a9b2; --line:#2c3036;
+    --accent:#5cc391; --accent-soft:#1d2e26; --tag:#24282d; color-scheme:dark}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+a:hover{text-decoration-thickness:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--ink)}
+header{padding:64px 0 40px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--line);
+  text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0d1a13}}
+.status{margin-top:22px;font-size:14px;color:var(--muted)}
+section{padding:40px 0;border-top:1px solid var(--line);scroll-margin-top:52px}
+@media (max-width:640px){nav b{display:none}}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:18px}
+.meta{font-size:13px;color:var(--muted);margin:0 0 12px}
+.finding{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;
+  border-radius:0 8px 8px 0;margin:12px 0}
+.finding b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.card p{margin:8px 0}
+.card ul{margin:8px 0;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:15px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{background:var(--tag);font-size:12px;padding:3px 9px;border-radius:99px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:start}
+.split img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.split figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+figure{margin:0}
+@media (max-width:640px){.split{grid-template-columns:1fr}.split figure{max-width:320px}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid2 .card{margin:0}
+.job{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.job .when{color:var(--muted);font-size:14px}
+.job h3{margin:0;font-size:17px}
+.job p{margin:4px 0 0}
+@media (max-width:640px){.job{grid-template-columns:1fr;gap:2px}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px}
+.skills p{margin:0}
+.skills b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Jagadish Alavala</b>
+  <a href="#cricket">Cricket</a>
+  <a href="#work">Professional</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<main class="wrap">
+
+<header>
+  <h1>Contextual T20 metrics, built from ball-by-ball data.</h1>
+  <p class="lede">Data scientist with 7+ years in analytics and forecasting for government finance. Since 2026 I apply the same methods to cricket: par scores, win probability, player value and match-day plans for coaches and franchise analysts.</p>
+  <div class="btns">
+    <a class="btn primary" href="#cricket">Cricket analytics</a>
+    <a class="btn" href="#work">Professional work</a>
+    <a class="btn" href="https://t20-cricket-analytics.streamlit.app/">Open the live app</a>
+  </div>
+  <p class="status">Lead Data Analyst, Hyderabad. Open to cricket analyst and cricket data scientist roles with franchises, boards and cricket data companies. Remote, hybrid or relocation.</p>
+</header>
+
+<section id="cricket">
+  <h2>Cricket analytics</h2>
+  <p class="sub">Each study starts with a decision a coach, captain or franchise has to make.</p>
+
+  <article class="card">
+    <h3>What the Impact Player rule actually changed</h3>
+    <p class="meta">Study · November 2026 · IPL against control leagues, 2019 to 2026</p>
+    <div class="finding"><b>Finding</b>The clearest effect is on bowling, not scoring. Top-seven batters now bowl about half the share of overs they did before the rule (rule effect −7.8 points, 95% range −9.6 to −6.0). Only part of the rise in totals can be credited to the rule.</div>
+    <p>Difference-in-differences against leagues that never had the rule (T20 Blast, CPL), with SMAT, which brought the rule in and then dropped it, as a natural experiment.</p>
+    <p><b>For a franchise:</b> when pricing a batter who bowls, expect fewer overs from him than his pre-rule record suggests.</p>
+    <div class="links"><a href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html">Read the study</a></div>
+    <div class="tags"><span>difference in differences</span><span>natural experiment</span><span>bootstrap intervals</span></div>
+  </article>
+
+  <article class="card">
+    <h3>T20 ball-by-ball database and contextual metrics</h3>
+    <p class="meta">Independent project · 2026, ongoing · refreshes daily</p>
+    <div class="finding"><b>Validation</b>My implementation agrees with the published IPL 2026 tables in Himanish Ganjoo's T20 Metrics primer: WPA correlation 0.997, RAA within about one run per 100 balls.</div>
+    <ul>
+      <li>About 5,100 men's T20 matches and 1.1 million deliveries: IPL 2008 to 2026, T20 internationals, SMAT, T20 Blast, BBL, CPL and other leagues.</li>
+      <li>Full metric chain: nested-shrinkage par scores by league, season and ground; a Duckworth-Lewis run curve fit to this data; Impact; xgboost baselines for RAA and WAA; a Pythagorean win-probability model; WPA and leverage.</li>
+      <li>Player-season batting and bowling tables for every IPL season since 2008.</li>
+    </ul>
+    <div class="links"><a href="https://github.com/Jagadish-Alavala/t20-cricket-analytics">Code on GitHub</a></div>
+    <div class="tags"><span>Bayesian shrinkage</span><span>win probability</span><span>xgboost</span><span>automated pipeline</span></div>
+  </article>
+
+  <article class="card">
+    <div class="split">
+      <div>
+        <h3>T20 Cricket Analytics app</h3>
+        <p class="meta">Live app · for coaches and franchise analysts</p>
+        <ul>
+          <li><b>Match day:</b> a plan for any batter (weak phases, lengths, lines and bowling styles in plain words, with a field plan), how to use a bowler, and who should bat next given the overs left and the bowlers still to come.</li>
+          <li><b>Squad and auction:</b> situation-adjusted value (WPA, RAA, WAA, Impact) for every player-season in 11 leagues, with side-by-side comparison.</li>
+        </ul>
+        <div class="links">
+          <a href="https://t20-cricket-analytics.streamlit.app/">Open the app</a>
+          <a href="https://jagadish-alavala.github.io/t20-cricket-analytics/outputs/field_setting_tool.html">Field-setting tool</a>
+        </div>
+        <div class="tags"><span>Streamlit</span><span>matchup engine</span><span>field planning</span></div>
+      </div>
+      <figure>
+        <img src="assets/field.png" alt="Attacking field plan for a right-handed batter: scoring share by sector, boundary riders, savers and a catcher in the weak zone" loading="lazy" width="836" height="900">
+        <figcaption>Field plan generated from a batter's scoring map and weak zones.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>IPL 2023 vs 2024: what actually changed</h3>
+    <p class="meta">Competition submission · Data Premier League 2026, preliminary round · 34,967 deliveries with ball tracking</p>
+    <div class="finding"><b>Finding</b>The 2024 scoring rise was venue-specific, not league-wide: three grounds account for almost all of it. Batters did not take more risk. The same controlled shots simply paid more.</div>
+    <ul>
+      <li>Captains cut spin by a fifth. That was right at the death but went too far in the middle overs, where spin stayed cheaper than pace. Priced at 0.9 runs per innings (95% CI 0.3 to 1.5).</li>
+      <li>Found and fixed five data defects before analysis, including a team-name alias that silently turned seven wins into losses.</li>
+    </ul>
+    <div class="tags"><span>Oaxaca-Blinder decomposition</span><span>match-clustered bootstrap</span><span>drift audit</span></div>
+  </article>
+
+  <article class="card">
+    <div class="split">
+      <div>
+        <h3>Elite Batter / Bowler Index (EBI)</h3>
+        <p class="meta">Earlier project · 2026</p>
+        <p>A consistency-and-impact rating rebuilt so that the weights come from contribution to winning instead of being hand-picked. Adding strike-rate and economy context stops slow accumulators from ranking above match-winners.</p>
+        <div class="tags"><span>PCA</span><span>logistic regression</span><span>bootstrapping</span></div>
+      </div>
+      <figure>
+        <img src="assets/movers.png" alt="Bar chart of IPL batters who gain or lose rank when strike rate is counted" loading="lazy" width="900" height="700">
+        <figcaption>Who rises and falls once strike rate counts.</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<section id="work">
+  <h2>Professional work</h2>
+  <p class="sub">Lead Data Analyst for the Finance and Planning departments, Government of Andhra Pradesh, through APCFSS. I lead the analytics and Power BI team. These systems are used in reviews at the most senior level of the state government.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Monthly Economic Report platform</h3>
+      <p>Built solo. Tracks the state's economy KPIs each month, with department remarks on the reasons behind any decline, and exports the review-ready report to PDF.</p>
+      <div class="tags"><span>Streamlit</span><span>JWT auth, RBAC</span><span>AWS ECS</span></div>
+    </div>
+    <div class="card">
+      <h3>Revenue mobilisation dashboards</h3>
+      <p>Receipt dashboards for the five revenue-earning departments plus a consolidated Finance Secretary view, refreshed daily from the state finance warehouse.</p>
+      <div class="tags"><span>Power BI</span><span>SQL</span><span>drill-through</span></div>
+    </div>
+    <div class="card">
+      <h3>State finances and peer-state benchmarking</h3>
+      <p>A single monthly view of state receipts and expenditure, and a finance booklet benchmarking the state against peer states on receipts, expenditure, deficit and debt from RBI and CAG data.</p>
+      <div class="tags"><span>Power BI</span><span>public finance</span></div>
+    </div>
+    <div class="card">
+      <h3>Swarna Andhra@2047 and GSDP monitoring</h3>
+      <p>Led the team. Target-versus-achievement monitoring of hundreds of KPIs from mandal to state level, plus GSDP, sector growth and peer-state ranking.</p>
+      <div class="tags"><span>DAX</span><span>KPI scoring</span><span>geographic analysis</span></div>
+    </div>
+    <div class="card">
+      <h3>Welfare scheme anomaly detection</h3>
+      <p>Audited beneficiary data across five direct-benefit schemes and flagged potentially irregular payments for review. Root causes: eligibility mismatches, missing identity fields and no unique identifier for deduplication.</p>
+      <div class="tags"><span>anomaly detection</span><span>data quality</span></div>
+    </div>
+    <div class="card">
+      <h3>Forecasting and NLP</h3>
+      <p>Long-range revenue forecasting with scenario simulations for a Pay Revision Commission, and a named-entity model for Indian legal documents built on Hugging Face transformers.</p>
+      <div class="tags"><span>SARIMAX</span><span>Prophet</span><span>transformers</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job"><div class="when">Mar 2023 to present</div><div>
+    <h3>Lead Data Analyst · APCFSS, Amaravati</h3>
+    <p>Analytics and Power BI team lead for the Finance and Planning departments, Government of Andhra Pradesh. L1 technical interview panel for data analyst and data scientist hiring.</p></div></div>
+  <div class="job"><div class="when">Oct 2020 to Feb 2023</div><div>
+    <h3>Data Analyst · Exceloid Soft Systems</h3>
+    <p>Data engineering and analytics: Airflow, Spark, Kafka, AWS Glue and Redshift for high-volume streaming pipelines.</p></div></div>
+  <div class="job"><div class="when">Aug 2019 to Oct 2020</div><div>
+    <h3>Statistician · Choice Foundation</h3>
+    <p>Clinical-trial statistics with healthcare and psychology teams, 500+ participants.</p></div></div>
+  <div class="job"><div class="when">2013 to 2017</div><div>
+    <h3>Bachelor's in Mathematics and Statistics · Osmania University</h3></div></div>
+
+  <h2 style="margin-top:32px">Skills</h2>
+  <div class="skills" style="margin-top:12px">
+    <p><b>Languages and data</b>Python, SQL, pandas, Altair, Power BI</p>
+    <p><b>Modelling</b>xgboost, LightGBM, statsmodels, SARIMAX, Prophet</p>
+    <p><b>Statistics</b>Causal inference, Bayesian shrinkage, win-probability modelling</p>
+    <p><b>Delivery</b>Streamlit, Docker, AWS, web data collection</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="sub">Happy to walk through any study or the code behind it.</p>
+  <div class="links">
+    <span>Email: alavalajagadish@gmail.com</span>
+    <a href="https://www.linkedin.com/in/jagadish-alavala">LinkedIn</a>
+    <a href="https://github.com/Jagadish-Alavala">GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  Metrics follow Himanish Ganjoo, <a href="https://hganjoo.github.io/t20basics/">T20 Metrics: A Primer</a>. IPL 2008 to 2011 data from <a href="https://cricsheet.org">Cricsheet</a> (ODC-BY).
+</div></footer>
+
+</body>
+</html>
