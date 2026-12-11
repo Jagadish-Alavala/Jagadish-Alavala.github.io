@@ -1,273 +1,640 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jagadish Alavala — T20 Cricket Analytics &amp; Data Science</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jagadish Alavala · Data science for public finance and cricket</title>
+<meta name="description" content="Jagadish Alavala: validated forecasts, anomaly detection and KPI early warning for public finance, and the same methods applied to cricket.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230E1512'/><path d='M6 24 L13 17 L18 20 L26 9' stroke='%23F2B544' stroke-width='3' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
 <style>
-:root{--bg:#0b1220;--bg2:#0f1a2e;--panel:#131f36;--panel2:#18263f;--ink:#eaf0f8;--mut:#93a3ba;--acc:#f2b807;--blue:#4ea1ff;--line:#22314c;--green:#4ade80}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-a{color:var(--blue);text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-nav .name{font-weight:800;letter-spacing:.3px}
-nav .name span{color:var(--acc)}
-nav .links a{color:var(--mut);margin-left:20px;font-size:14px;transition:.2s}
-nav .links a:hover{color:var(--ink)}
-@media(max-width:740px){nav .links{display:none}}
-.hero{position:relative;padding:82px 0 34px;overflow:hidden}
-.hero:before{content:"";position:absolute;top:-120px;right:-80px;width:440px;height:440px;background:radial-gradient(circle,rgba(242,184,7,.14),transparent 70%);pointer-events:none}
-.hero:after{content:"";position:absolute;bottom:-160px;left:-100px;width:460px;height:460px;background:radial-gradient(circle,rgba(78,161,255,.12),transparent 70%);pointer-events:none}
-.hero h1{font-size:44px;line-height:1.1;letter-spacing:-1px;position:relative}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero .role{color:var(--blue);font-weight:600;margin-top:14px;font-size:17.5px}
-.hero p.lead{color:var(--mut);max-width:700px;margin-top:14px;font-size:16.5px}
-.cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{background:var(--acc);color:#0b1220;padding:11px 20px;border-radius:9px;font-weight:700;font-size:14.5px;transition:.2s;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{transform:translateY(-2px)}
-.btn.blue{background:var(--blue);color:#061224}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:33px}}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
-.stat b{display:block;font-size:25px;color:var(--acc);font-weight:800}
-.stat span{color:var(--mut);font-size:12.5px}
-section{padding:54px 0;border-top:1px solid var(--line)}
-.kicker{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--acc);font-weight:700}
-h2{font-size:28px;letter-spacing:-.4px;margin:6px 0 6px}
-.sub{color:var(--mut);margin-bottom:26px;max-width:720px}
-.feat{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
-.feat.rev{grid-template-columns:.98fr 1.02fr}
-.feat.rev .txt{order:2}
-@media(max-width:780px){.feat,.feat.rev{grid-template-columns:1fr}.feat.rev .txt{order:0}}
-.feat h3{font-size:20px;margin-bottom:8px}
-.feat p{color:var(--mut);font-size:15px}
-.feat .metric{margin:12px 0;display:flex;gap:18px;flex-wrap:wrap}
-.feat .metric div{border-left:2px solid var(--acc);padding-left:10px}
-.feat .metric b{display:block;color:var(--ink);font-size:18px}
-.feat .metric span{color:var(--mut);font-size:12px}
-.tech{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.tech span{font-size:11.5px;color:var(--ink);background:#1d2c46;border:1px solid var(--line);padding:3px 9px;border-radius:20px}
-.feat-cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-.shot{width:100%;border-radius:12px;border:1px solid var(--line);background:#0d1830;display:block}
-.cap{color:var(--mut);font-size:12px;text-align:center;margin-top:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:780px){.grid,.grid3{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;transition:.2s}
-.card:hover{border-color:#33507e;transform:translateY(-2px)}
-.card h3{font-size:16.5px;margin-bottom:6px}
-.card p{color:var(--mut);font-size:14px}
-.card .hi{color:var(--acc);font-weight:700}
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:720px){.skills{grid-template-columns:1fr 1fr}}
-.skills h4{font-size:13px;color:var(--blue);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
-.skills .t{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:4px 10px;font-size:13px;color:var(--ink);margin:0 5px 6px 0;background:#16233c}
-.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
-.tl .item{position:relative;margin-bottom:22px}
-.tl .item:before{content:"";position:absolute;left:-29px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
-.tl h3{font-size:16px}.tl .when{color:var(--blue);font-size:13px;font-weight:600}
-.tl p{color:var(--mut);font-size:14px}
-.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:720px){.rec{grid-template-columns:1fr}}
-.rec div{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:16px}
-.rec b{color:var(--acc)}
-.rec p{color:var(--mut);font-size:13.5px;margin-top:4px}
-.demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:16px}
-.contact-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.pill{display:inline-flex;align-items:center;gap:7px;background:#16233c;border:1px solid var(--line);border-radius:24px;padding:8px 15px;font-size:14px;color:var(--ink)}
-.pill:hover{border-color:var(--acc)}
-footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;text-align:center}
+  :root {
+    --sc-canvas:     #0E1512;
+    --sc-surface:    #16211C;
+    --sc-ink:        #EDF0E8;
+    --sc-ink-soft:   #A3B3A9;
+    --sc-accent:     #F2B544;
+    --sc-accent-ink: #15110A;
+    --sc-font-display: "Geist", system-ui, sans-serif;
+    --sc-font-text:    "Geist", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+    --line: #2A3A32;
+    --side: 232px;
+    --bar: 34px;
+  }
+  body { background: var(--sc-canvas); color: var(--sc-ink); }
+
+  /* ---------- app chrome: sidebar (desktop) / tab strip (mobile) ---------- */
+  .side {
+    position: fixed; inset: 0 auto var(--bar) 0; width: var(--side); z-index: 20;
+    display: flex; flex-direction: column; gap: var(--sc-6);
+    padding: var(--sc-6) var(--sc-5); background: var(--sc-surface);
+    border-right: 1px solid var(--line);
+  }
+  .side__who { display: grid; gap: var(--sc-1); }
+  .side__name { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .side__role { color: var(--sc-ink-soft); font-size: 0.82rem; line-height: 1.45; }
+  .side nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .side nav a {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: var(--sc-2) var(--sc-3); border-radius: 6px;
+    color: var(--sc-ink-soft); text-decoration: none; font-size: 0.9rem;
+    transition: background-color 140ms var(--sc-ease-out), color 140ms var(--sc-ease-out);
+  }
+  .side nav a span { font-family: var(--mono); font-size: 0.72rem; opacity: 0.7; }
+  .side nav a:hover { color: var(--sc-ink); background: #1E2B25; }
+  .side nav a[aria-current="true"] { color: var(--sc-ink); background: #22322A; }
+  .side nav a:focus-visible, .btn:focus-visible, .field :focus-visible {
+    outline: 2px solid var(--sc-accent); outline-offset: 2px;
+  }
+  .side__foot { margin-top: auto; display: grid; gap: var(--sc-3); }
+  .side__note { color: var(--sc-ink-soft); font-size: 0.75rem; line-height: 1.5; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--sc-2);
+    min-height: 40px; padding: 0 var(--sc-4); border-radius: 6px; border: 0;
+    background: var(--sc-accent); color: var(--sc-accent-ink);
+    font: 600 0.9rem/1 var(--sc-font-text); text-decoration: none; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 16px -8px rgba(0,0,0,0.6);
+    transition: transform 120ms var(--sc-ease-out), background-color 140ms var(--sc-ease-out);
+  }
+  .btn:hover { background: #F6C463; }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .statusbar {
+    position: fixed; inset: auto 0 0 0; height: var(--bar); z-index: 25;
+    display: flex; align-items: center; gap: var(--sc-5); padding: 0 var(--sc-4);
+    background: #0A100D; border-top: 1px solid var(--line);
+    font: 0.74rem/1 var(--mono); color: var(--sc-ink-soft);
+  }
+  .statusbar b { color: var(--sc-ink); font-weight: 500; }
+  .statusbar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sc-accent); display: inline-block; margin-right: 6px; }
+  .statusbar .push { margin-left: auto; }
+
+  main { margin-left: var(--side); padding-bottom: var(--bar); }
+
+  /* ---------- the instrument: shared by the two pinned acts ---------- */
+  .ws {
+    display: grid; gap: var(--sc-4);
+    grid-template-rows: auto minmax(0, 1fr); box-sizing: border-box; padding: var(--sc-6) var(--sc-7) calc(var(--bar) + var(--sc-5));
+  }
+  .ws__head { display: grid; gap: var(--sc-2); max-width: 60ch; }
+  .ws__head h1 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; margin: 0; }
+  .ws__head p { color: var(--sc-ink-soft); margin: 0; font-size: 0.98rem; line-height: 1.55; }
+  .ws__body { display: grid; grid-template-columns: minmax(0, 1fr) 248px; grid-template-rows: minmax(0, 1fr); gap: var(--sc-4); min-height: 0; }
+  .panel {
+    background: var(--sc-surface); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 40px -24px rgba(0,0,0,0.7);
+    min-height: 0; position: relative;
+  }
+  .panel__bar {
+    display: flex; align-items: center; gap: var(--sc-3); padding: var(--sc-3) var(--sc-4);
+    border-bottom: 1px solid var(--line); font: 0.76rem/1.2 var(--mono); color: var(--sc-ink-soft);
+  }
+  .panel__bar strong { color: var(--sc-ink); font-weight: 500; }
+  .tag { border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; font: 0.68rem/1.2 var(--mono); color: var(--sc-ink-soft); white-space: nowrap; }
+  .tag--live { color: var(--sc-accent); border-color: #5C4A22; }
+  .chart { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+  .chart svg { width: 100%; height: 100%; min-height: 0; display: block; }
+  .chart__status { position: relative; min-height: 4.6em; padding: var(--sc-3) var(--sc-4) var(--sc-4); border-top: 1px solid var(--line); }
+  .chart__status p { position: absolute; inset: var(--sc-3) var(--sc-4) auto; margin: 0; font-size: 0.95rem; line-height: 1.5; max-width: 68ch; }
+  .chart__status p b { color: var(--sc-accent); font-weight: 600; }
+
+  .read { display: grid; align-content: start; }
+  .read dl { margin: 0; display: grid; }
+  .read .row { padding: var(--sc-3) var(--sc-4); border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+  .read .row:last-child { border-bottom: 0; }
+  .read dt { font: 0.72rem/1.3 var(--mono); color: var(--sc-ink-soft); display: grid; }
+  .read dd { margin: 0; font: 600 1.45rem/1.15 var(--sc-font-text); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .read dd small { font-size: 0.72rem; font-weight: 400; color: var(--sc-ink-soft); margin-left: 4px; }
+
+  /* two languages for every label; --swap (0..1) crossfades them */
+  .ws { --swap: 0; }
+  .c, .f { transition: none; }
+  .c { opacity: calc(1 - var(--swap)); }
+  .f { opacity: var(--swap); }
+  .read dt .c, .read dt .f { grid-area: 1 / 1; }
+  .stack { display: inline-grid; }
+  .stack > * { grid-area: 1 / 1; }
+
+  svg text { font-family: var(--mono); font-size: 11px; fill: var(--sc-ink-soft); }
+  svg .grid { stroke: var(--line); stroke-width: 1; }
+  svg .req { stroke: var(--sc-ink-soft); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+  svg .worm { stroke: var(--sc-accent); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  svg .proj { stroke: #E58B5A; stroke-width: 1.5; stroke-dasharray: 2 4; fill: none; }
+  svg .bar { fill: #2C4038; }
+  svg .mark { stroke: #E58B5A; stroke-width: 1; }
+  svg .mark-label { fill: #E58B5A; }
+  svg .head { fill: var(--sc-accent); }
+
+  /* ---------- innings break: authored silence ---------- */
+  .break { padding: var(--sc-8) var(--sc-7) var(--sc-10); }
+  .break p { margin: 0; font: 0.82rem/1.6 var(--mono); color: var(--sc-ink-soft); }
+  .break p strong { display: block; font: 600 1.2rem/1.3 var(--sc-font-text); color: var(--sc-ink); margin-bottom: var(--sc-2); }
+
+  /* ---------- work log ---------- */
+  .log { padding: var(--sc-9) var(--sc-7) var(--sc-9); background: #101914; border-top: 1px solid var(--line); }
+  .log h2, .methods h2, .brief h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 var(--sc-3); font-weight: 600; }
+  .lede { color: var(--sc-ink-soft); max-width: 62ch; margin: 0 0 var(--sc-6); line-height: 1.6; }
+  .table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .table th { text-align: left; font: 500 0.72rem/1.2 var(--mono); color: var(--sc-ink-soft); padding: var(--sc-2) var(--sc-3); border-bottom: 1px solid var(--line); }
+  .table td { padding: var(--sc-4) var(--sc-3); border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+  .table td:first-child { font-weight: 600; width: 26%; }
+  .table td:nth-child(2) { color: var(--sc-ink-soft); }
+  .table td:nth-child(3), .table td:nth-child(4) { white-space: nowrap; font: 0.78rem/1.5 var(--mono); }
+  .st-prod { color: #9ED8A8; }
+  .st-prog { color: var(--sc-accent); }
+  .st-done { color: var(--sc-ink-soft); }
+
+  .log--alt { background: var(--sc-canvas); }
+  .log a, .credit a { color: var(--sc-accent); text-underline-offset: 3px; }
+  .log a:focus-visible, .links a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+  .stats { margin: 0 0 var(--sc-6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; background: var(--sc-surface); }
+  .stats div { padding: var(--sc-4); border-right: 1px solid var(--line); display: flex; flex-direction: column-reverse; gap: var(--sc-1); }
+  .stats div:last-child { border-right: 0; }
+  .stats dt { font: 0.72rem/1.35 var(--mono); color: var(--sc-ink-soft); }
+  .stats dd { margin: 0; font: 600 1.7rem/1.1 var(--sc-font-text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .stats--text { margin-top: calc(-1 * var(--sc-2)); }
+  .stats--text dd { font-size: 0.98rem; line-height: 1.4; letter-spacing: 0; }
+  .xp__note b { color: var(--sc-ink); }
+  .credit { margin: var(--sc-4) 0 0; font: 0.72rem/1.5 var(--mono); color: var(--sc-ink-soft); }
+  .xp { max-width: 46rem; margin-top: var(--sc-8); padding-top: var(--sc-6); border-top: 1px solid var(--line); }
+  .xp ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-3); }
+  .xp li { display: grid; grid-template-columns: 9rem 1fr; column-gap: var(--sc-4); color: var(--sc-ink-soft); font-size: 0.9rem; line-height: 1.5; }
+  .xp li span { grid-row: span 2; font: 0.74rem/1.9 var(--mono); }
+  .xp li b { color: var(--sc-ink); font-weight: 600; }
+  .xp__note { color: var(--sc-ink-soft); font-size: 0.85rem; margin: var(--sc-4) 0; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--sc-2) var(--sc-5); font: 0.82rem/2 var(--mono); }
+  .links a { color: var(--sc-ink); text-decoration-color: var(--sc-accent); text-underline-offset: 4px; }
+
+  /* ---------- methods rail ---------- */
+  .rail { display: flex; gap: var(--sc-5); align-items: stretch; height: 100%; padding: var(--sc-8) var(--sc-7) calc(var(--bar) + var(--sc-7)); box-sizing: border-box; width: max-content; }
+  .rail > * { flex: 0 0 auto; }
+  .rail__lead { width: min(30rem, 78vw); align-self: center; }
+  .m {
+    width: clamp(17rem, 24vw, 21rem); display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--sc-3);
+    background: var(--sc-surface); border: 1px solid var(--line); border-radius: 10px; padding: var(--sc-5);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 40px -24px rgba(0,0,0,0.7);
+    align-self: center; min-height: 22rem;
+  }
+  .m h3 { margin: 0; font-size: 1.3rem; letter-spacing: -0.015em; }
+  .m p { margin: 0; color: var(--sc-ink-soft); line-height: 1.55; font-size: 0.93rem; }
+  .m ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sc-1); font: 0.78rem/1.5 var(--mono); color: var(--sc-ink); }
+  .m ul li::before { content: "› "; color: var(--sc-ink-soft); }
+  .m .tag { justify-self: start; }
+  .rail__note { width: min(24rem, 72vw); align-self: center; color: var(--sc-ink-soft); line-height: 1.6; }
+  .rail__note strong { color: var(--sc-ink); display: block; margin-bottom: var(--sc-2); font-size: 1.05rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .methods .m { opacity: clamp(0.55, calc(var(--sc-p, 0) * 6 - var(--i) * 0.9 + 1), 1); }
+  }
+
+  /* ---------- the brief: an actual input ---------- */
+  .brief { padding: var(--sc-9) var(--sc-7) calc(var(--bar) + var(--sc-9)); border-top: 1px solid var(--line); min-height: calc(100vh - var(--bar)); box-sizing: border-box; display: grid; align-content: center; }
+  .brief form { display: grid; gap: var(--sc-4); max-width: 46rem; }
+  .field { display: grid; gap: var(--sc-2); }
+  .field label { font: 0.76rem/1.2 var(--mono); color: var(--sc-ink-soft); }
+  .field input, .field textarea {
+    font: 1rem/1.5 var(--sc-font-text); color: var(--sc-ink); caret-color: var(--sc-accent);
+    background: #0B110E; border: 1px solid #3A4E44; border-radius: 6px; padding: var(--sc-3);
+  }
+  .field textarea { min-height: 8.5rem; resize: vertical; }
+  .field input:hover, .field textarea:hover { border-color: #4E655A; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sc-4); }
+  .form-foot { display: flex; align-items: center; gap: var(--sc-4); flex-wrap: wrap; }
+  .form-msg { font: 0.8rem/1.5 var(--mono); color: var(--sc-ink-soft); margin: 0; }
+  .form-msg[data-state="err"] { color: #F09A7A; }
+  .form-msg[data-state="ok"] { color: #9ED8A8; }
+
+  /* ---------- phone: tab strip replaces the sidebar ---------- */
+  @media (max-width: 899px) {
+    :root { --side: 0px; --top: 100px; }
+    .side { inset: 0 0 auto 0; width: auto; flex-direction: row; align-items: center; gap: var(--sc-3); padding: var(--sc-2) var(--sc-4); border-right: 0; border-bottom: 1px solid var(--line); }
+    .side__role, .side__note { display: none; }
+    .side { flex-wrap: wrap; row-gap: 0; }
+    .side__who { flex: 1; }
+    .side nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+    .side nav ol { display: flex; gap: 2px; }
+    .side nav a { padding: var(--sc-2); font-size: 0.82rem; min-height: 40px; align-items: center; }
+    .side nav a span { display: none; }
+    .side__foot { margin: 0; }
+    .side__foot .btn { min-height: 36px; padding: 0 var(--sc-3); font-size: 0.8rem; }
+    .ws { padding: calc(var(--top) + var(--sc-3)) var(--sc-4) calc(var(--bar) + var(--sc-3)); gap: var(--sc-3); }
+    .ws__head h1 { font-size: 1.45rem; }
+    .ws__head p { font-size: 0.86rem; }
+    .ws__body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+    .read dl { grid-template-columns: repeat(4, 1fr); }
+    .read .row { border-bottom: 0; border-right: 1px solid var(--line); padding: var(--sc-2) var(--sc-3); }
+    .read .row:last-child { border-right: 0; }
+    .read dd { font-size: 1.05rem; }
+    .read dt { font-size: 0.64rem; }
+    .chart__status { min-height: 6.4em; }
+    .chart__status p { font-size: 0.85rem; }
+    .break, .log, .brief { padding-left: var(--sc-4); padding-right: var(--sc-4); }
+    .rail { padding: calc(var(--top) + var(--sc-6)) var(--sc-4) calc(var(--bar) + var(--sc-6)); }
+    .m { min-height: 0; }
+    .table thead { display: none; }
+    .table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--sc-3); padding: var(--sc-4) 0; border-bottom: 1px solid var(--line); }
+    .table td { padding: 0; border: 0; width: auto !important; }
+    .table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .table td:nth-child(3) { grid-row: 3; }
+    .table td:nth-child(4) { grid-row: 3; text-align: right; }
+    .two { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats div:nth-child(2) { border-right: 0; }
+    .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .stats dd { font-size: 1.35rem; }
+    .stats--text { grid-template-columns: 1fr; }
+    .stats--text div { border-right: 0; border-bottom: 1px solid var(--line); padding-block: var(--sc-3); }
+    .stats--text div:last-child { border-bottom: 0; }
+    .stats.stats--text dd { font-size: 0.95rem; }
+    .xp li { grid-template-columns: 1fr; }
+    .xp li span { grid-row: auto; }
+    .statusbar .hide-sm { display: none; }
+  }
+  @media (max-width: 899px) and (max-height: 720px) {
+    .ws__head p { display: none; }
+    .ws__head h1 { font-size: 1.3rem; }
+    .chart__status { min-height: 5.6em; }
+    .read .row { padding-block: var(--sc-1); }
+  }
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-<span class="name">Jagadish <span>Alavala</span></span>
-<span class="links"><a href="#cricket">Cricket analytics</a><a href="#memos">Coach briefs</a><a href="#public">Public sector</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></span>
-</div></nav>
 
-<div class="hero"><div class="wrap">
-<h1>Ball-by-ball <em>decision intelligence</em><br>for T20 teams &amp; franchises.</h1>
-<div class="role">T20 Cricket Analytics &amp; Lead Data Scientist &middot; 7+ Years in ML, Forecasting &amp; Match Intelligence</div>
-<p class="lead">I build match-day scouting tools, auction valuation models, and causal studies over 1.17 million T20 deliveries (2008&ndash;2026, 11 leagues, updated daily). Lead Data Analyst for the Finance and Planning departments, Government of Andhra Pradesh (via APCFSS). Open to cricket analyst and cricket data scientist roles with franchises, boards, and cricket data companies (remote, hybrid, or relocation).</p>
-<div class="cta">
-<a class="btn" href="https://t20-cricket-analytics.streamlit.app/" target="_blank">Launch live T20 app &rarr;</a>
-<a class="btn blue" href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html" target="_blank">Impact Player study</a>
-<a class="btn ghost" href="https://github.com/Jagadish-Alavala/t20-cricket-analytics" target="_blank">GitHub repository</a>
-<a class="btn ghost" href="Jagadish_Alavala_Portfolio.pdf" download>Download resume (PDF)</a>
+<aside class="side" aria-label="Site">
+  <div class="side__who">
+    <span class="side__name">Jagadish Alavala</span>
+    <span class="side__role">Data science for public finance. The same methods, applied to cricket.</span>
+  </div>
+  <nav aria-label="Sections">
+    <ol>
+      <li><a href="#chase" data-nav="chase">Forecast <span>sample</span></a></li>
+      <li><a href="#work" data-nav="work">Work <span>log</span></a></li>
+      <li><a href="#cricket" data-nav="cricket">Cricket <span>live</span></a></li>
+      <li><a href="#methods" data-nav="methods">Methods <span>5</span></a></li>
+      <li><a href="#brief" data-nav="brief">Brief <span>input</span></a></li>
+    </ol>
+  </nav>
+  <div class="side__foot">
+    <a class="btn" href="#brief">Send a brief</a>
+    <p class="side__note">The opening chart uses sample data. Cricket numbers come from the live app. No government figures are published.</p>
+  </div>
+</aside>
+
+<main id="top">
+
+  <!-- 1 · CURIOSITY then UNEASE: pin. The chase advances under the hand. -->
+  <section id="chase" data-sc-act="pin" data-sc-span="2.6" data-act="chase" data-o0="6" data-o1="14">
+    <div data-sc-stage class="ws" data-ws>
+      <header class="ws__head">
+        <h1>Forecasts that warn you while there is still time to act.</h1>
+        <p>I build forecasting and early-warning systems for public finance, and apply the same methods to cricket. This chart is a fiscal year, on sample data.</p>
+      </header>
+      <div class="ws__body">
+        <section class="panel chart" aria-label="Receipts against budget chart, sample data">
+          <div class="panel__bar">
+            <strong class="stack"><span class="c">Run chase · target 168 in 20 overs</span><span class="f">Receipts vs budget · fiscal year, indexed to 100</span></strong>
+            <span class="tag tag--live">sample</span>
+          </div>
+          <svg data-chart viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Receipts to date against the budget pace, sample fiscal year"></svg>
+          <div class="chart__status" aria-live="polite">
+            <p data-sc-cue="0 0.5 0">The <b>gold line</b> is receipts to date. The dashed line is the pace needed to meet budget.</p>
+            <p data-sc-cue="0.44 1 0.12 0.06">End of October: at the current pace the projection lands <b>short</b> of budget. The required pace keeps climbing.</p>
+          </div>
+        </section>
+        <aside class="panel read" aria-label="Readout">
+          <div class="panel__bar"><strong>Readout</strong></div>
+          <dl data-read></dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · STILLNESS: flow. Authored silence before the peak. -->
+  <section class="sc-section break" data-act="break">
+    <div data-sc-in>
+      <p><strong>Month 8 of 12.</strong>Required pace up again. The projection has not changed its mind.</p>
+    </div>
+  </section>
+
+  <!-- 3 · RECOGNITION (peak): pin. Same instrument, then the axes change language. -->
+  <section data-sc-act="pin" data-sc-span="3.8" data-act="swap" data-o0="14" data-o1="20">
+    <div data-sc-stage class="ws" data-ws>
+      <header class="ws__head">
+        <h2 class="sc-display" style="font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.1;letter-spacing:-0.02em;margin:0;font-weight:600">
+          <span class="stack"><span class="c">The same line, as a run chase.</span><span class="f">The last months of the year.</span></span>
+        </h2>
+        <p>Same panel, same line.</p>
+      </header>
+      <div class="ws__body">
+        <section class="panel chart" aria-label="Chart that changes from a fiscal year to a cricket run chase, sample data">
+          <div class="panel__bar">
+            <strong class="stack">
+              <span class="c">Run chase · target 168 in 20 overs</span>
+              <span class="f">Receipts vs budget · fiscal year, indexed to 100</span>
+            </strong>
+            <span class="tag tag--live">sample</span>
+          </div>
+          <svg data-chart viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The same cumulative curve, first as receipts against months, then as runs against overs"></svg>
+          <div class="chart__status" aria-live="polite">
+            <p data-sc-cue="0 0.34 0">The year closes at <b>98.8 against 100</b>. The gap was visible by the end of October, five months early.</p>
+            <p data-sc-cue="0.3 0.64">Now read the same chart as a <b>cricket chase</b>. Months become overs. Receipts become runs.</p>
+            <p data-sc-cue="0.6 1 0.12 0.06">Target 168 in 20 overs, finished on 166: <b>two runs short</b>, and the warning came at over 12. A budget and a chase are one problem: a running total against a required rate.</p>
+          </div>
+        </section>
+        <aside class="panel read" aria-label="Readout">
+          <div class="panel__bar"><strong>Readout</strong></div>
+          <dl data-read></dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · TRUST: flow + reveal. The real work, no figures. -->
+  <section id="work" class="sc-section log" data-act="work">
+    <div data-sc-in data-sc-stagger="60">
+      <h2>Work log</h2>
+      <p class="lede">Systems in use across Finance and Planning for the Government of Andhra Pradesh, where I am Lead Data Analyst through APCFSS. Figures stay off this page by choice. I can walk through them in a conversation.</p>
+    </div>
+    <dl class="stats stats--text" data-sc-reveal="up" data-sc-reveal-at="0.02 0.3">
+      <div><dt>Monthly Economic Report</dt><dd>Cabinet-approved, reviewed by the Chief Minister</dd></div>
+      <div><dt>Skills Census</dt><dd>Recognised by the NSDP Secretary, Government of India</dd></div>
+      <div><dt>Team</dt><dd>Lead of the analytics and Power BI team</dd></div>
+      <div><dt>Hiring</dt><dd>L1 technical interview panel for data and Python roles</dd></div>
+    </dl>
+    <div data-sc-reveal="up" data-sc-reveal-at="0.05 0.45">
+      <table class="table">
+        <thead><tr><th>System</th><th>What it does</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly Economic Report</td><td>Streamlit platform the Chief Minister reviews every month. Finance and Planning track the economy KPIs and record the reasons behind any decline; the report exports straight to PDF. Cabinet-approved. Token auth, role-based access, AWS ECS, integrated with the department portal.</td><td>Built solo</td><td class="st-prod">In production</td></tr>
+          <tr><td>Revenue mobilisation</td><td>Receipt dashboards for Commercial Tax, Stamps and Registration, Mines, Excise and Transport, plus a consolidated Finance Secretary view. Refreshed daily from the state finance warehouse, drill-through to district and drawing officer, used in the monthly revenue review with the Chief Minister.</td><td>Led team</td><td class="st-prod">In production</td></tr>
+          <tr><td>Receipts and expenditure</td><td>A single monthly view of state receipts and expenditure for the Finance Secretary, with month-over-month GST analytics feeding policy inputs.</td><td>Led team</td><td class="st-prod">In production</td></tr>
+          <tr><td>Monthly finance booklet</td><td>State finances over the years, benchmarked against peer states on receipts, expenditure, deficit and debt from RBI and CAG data. Used in budget sessions.</td><td>Co-built</td><td class="st-prod">In production</td></tr>
+          <tr><td>Swarna Andhra@2047 KPI platform</td><td>Target against achievement for hundreds of KPIs across five levels, mandal to state, with geographic and SDG monitoring.</td><td>Led team</td><td class="st-prod">In production</td></tr>
+          <tr><td>GSDP performance dashboard</td><td>GSDP, GSVA, per capita income and growth across financial years, by sector, with peer-state comparison and ranking.</td><td>Led team</td><td class="st-prod">In production</td></tr>
+          <tr><td>Receipts forecasting</td><td>Walk-forward validated models for receipts and expenditure, tested across COVID and election regime breaks.</td><td>Building</td><td class="st-prog">In progress</td></tr>
+          <tr><td>Private finance assistant</td><td>Plain-language questions over finance data on a local model. No data leaves government infrastructure.</td><td>Building</td><td class="st-prog">In progress</td></tr>
+          <tr><td>Pay Revision forecasting</td><td>Long-range revenue forecasts with scenario simulations of DA and fitment for the Pay Revision Commission.</td><td>Built</td><td class="st-done">Completed</td></tr>
+          <tr><td>Welfare scheme audit</td><td>Beneficiary data across five direct benefit schemes. Flagged potentially irregular payments for review, root-caused to eligibility mismatches, missing identity fields and no unique identifier.</td><td>Analyst</td><td class="st-done">Completed</td></tr>
+          <tr><td>Skills Census decision system</td><td>Redesigned a pilot state Skills Census into a Power BI decision system for workforce and skilling policy. Its findings shaped state awareness programmes. Recognised by the NSDP Secretary, Government of India.</td><td>Led</td><td class="st-done">Completed</td></tr>
+          <tr><td>Legal entity model</td><td>A custom named-entity model for Indian legal documents on Hugging Face transformers, served through Streamlit.</td><td>Built</td><td class="st-done">Completed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4b · PROOF: flow + reveal. The cricket work is live and public, so it carries real numbers. -->
+  <section id="cricket" class="sc-section log log--alt" data-act="cricket">
+    <div data-sc-in data-sc-stagger="60">
+      <h2>Cricket analytics</h2>
+      <p class="lede">The chart above ends as a chase because I build these tools for real. A live T20 platform, refreshed daily, every model checked out of sample and honest about small samples.</p>
+    </div>
+    <dl class="stats" data-sc-reveal="up" data-sc-reveal-at="0.02 0.3">
+      <div><dt>deliveries analysed, 2008 to 2026</dt><dd>1.17M+</dd></div>
+      <div><dt>men's T20 matches, 11 leagues</dt><dd>5,256</dd></div>
+      <div><dt>win-probability AUC, out of sample</dt><dd>0.857</dd></div>
+      <div><dt>WPA against published reference</dt><dd>r = 0.997</dd></div>
+    </dl>
+    <div data-sc-reveal="up" data-sc-reveal-at="0.1 0.5">
+      <table class="table">
+        <thead><tr><th>Project</th><th>What it answers</th><th>Proof</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Live T20 platform</td><td>Batter and bowler explorers across IPL, T20Is, BBL, Blast, CPL, SMAT, ILT20, MLC and TNPL. Commentary-parsed pitch maps agree 99% with Cricket Australia's fields. 17,318 player-seasons rated.</td><td><a href="https://t20-cricket-analytics.streamlit.app/" target="_blank" rel="noopener">Open app</a></td><td class="st-prod">Live, daily</td></tr>
+          <tr><td>Match-day brief</td><td>Venue par, an opposition XI against each bowling style, and who bats next. Exports a one-page printable brief for coaches. Zone-control edges persist season to season, r = 0.63.</td><td><a href="https://t20-cricket-analytics.streamlit.app/match_pack" target="_blank" rel="noopener">Match pack</a></td><td class="st-prod">Live</td></tr>
+          <tr><td>Auction and replacement scout</td><td>Season WPA, RAA and impact for batters, bowlers and all-rounders, plus statistical replacements for any role from feeder leagues.</td><td><a href="https://t20-cricket-analytics.streamlit.app/role_scout" target="_blank" rel="noopener">Role scout</a></td><td class="st-prod">Live</td></tr>
+          <tr><td>Field-setting tool</td><td>Pick one of 77 batters and the field redraws from the bowler's end to their scoring arcs, weak zones and catch map, with a bowling plan against pace and spin.</td><td><a href="cricket.html#cricket">Try demo</a></td><td class="st-prod">Live</td></tr>
+          <tr><td>Impact Player rule study</td><td>Difference-in-differences over 2,017 matches. Top-3 strike rate rose by 17 without adding wins. Top-7 batters' share of bowling fell from 25% to 13%.</td><td><a href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html" target="_blank" rel="noopener">Read study</a></td><td class="st-done">Published</td></tr>
+          <tr><td>Metric validation and EBI v2</td><td>Six impact metrics tested for winning and repeatability. A simple over-by-over baseline beat complex models. Expected-runs error of 18.81, within 3 to 4% of a commercial vendor. A power-law win model beat LightGBM, 0.857 against 0.767 AUC. The Elite Batter and Bowler Index ranks match-winners on strike rate and win impact.</td><td><a href="https://github.com/Jagadish-Alavala/t20-cricket-analytics" target="_blank" rel="noopener">Code</a></td><td class="st-done">Published</td></tr>
+        </tbody>
+      </table>
+      <p class="credit">Metric definitions follow Himanish Ganjoo, <a href="https://hganjoo.github.io/t20basics/" target="_blank" rel="noopener">T20 Metrics: A Primer</a>. IPL 2008 to 2011 data from <a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> (ODC-BY).</p>
+    </div>
+  </section>
+
+  <!-- 5 · CONTROL: pan. Methods, each honest about its status. -->
+  <section id="methods" class="methods" data-sc-act="pan" data-sc-span="4.2" data-act="methods">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <h2>Methods</h2>
+          <p class="lede" style="margin:0">Public finance first, cricket second, and the state each one is in today.</p>
+        </div>
+        <article class="m" style="--i:0">
+          <h3>Forecasting</h3><span class="tag tag--live">Production</span>
+          <p>Receipts, expenditure and growth series, treated as policy-change detection, not only trend.</p>
+          <ul><li>SARIMAX, Prophet, LightGBM, XGBoost, LSTM</li><li>Rolling-origin backtests</li><li>Checked across regime breaks</li></ul>
+        </article>
+        <article class="m" style="--i:1">
+          <h3>Anomalies</h3><span class="tag tag--live">Production</span>
+          <p>Statistical and rule-based flags on transaction and beneficiary data, built for review queues.</p>
+          <ul><li>Eligibility mismatches</li><li>Duplicate and identity gaps</li><li>Outliers by head and district</li></ul>
+        </article>
+        <article class="m" style="--i:2">
+          <h3>Early warning</h3><span class="tag tag--live">Production</span>
+          <p>KPI drift against targets, surfaced at the level where someone can still act on it.</p>
+          <ul><li>Target against achievement</li><li>State to mandal drill-down</li><li>Power BI, DAX, Python</li></ul>
+        </article>
+        <article class="m" style="--i:3">
+          <h3>Local LLM</h3><span class="tag">In progress</span>
+          <p>Plain-language answers over finance data, on a local model, with nothing sent to an external service.</p>
+          <ul><li>Schema-only prompting</li><li>Runs inside your infrastructure</li><li>Ollama, Hugging Face</li></ul>
+        </article>
+        <article class="m" style="--i:4">
+          <h3>Cricket</h3><span class="tag tag--live">Live</span>
+          <p>Win probability, player valuation and causal rule studies over 1.17M deliveries, refreshed daily.</p>
+          <ul><li>Win probability, 0.857 AUC</li><li>WPA, RAA, role similarity</li><li>Difference-in-differences</li></ul>
+        </article>
+        <div class="rail__note">
+          <strong>Every model ships with its checks.</strong>
+          A validation design, where the errors concentrate, and how it behaved through known breaks. Without those it is a guess with a chart.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · READINESS: an actual input. -->
+  <section id="brief" class="brief" data-act="brief">
+    <div data-sc-in data-sc-stagger="60">
+      <h2>Send a brief</h2>
+      <p class="lede">Describe the decision you need numbers for, in a finance team or a cricket setup. Three lines is enough.</p>
+      <form id="brief-form" method="post" novalidate>
+        <div class="field">
+          <label for="q">The decision, and the numbers behind it</label>
+          <textarea id="q" name="q" required placeholder="We set the revenue target in April and only find out in February whether we are short."></textarea>
+        </div>
+        <div class="two">
+          <div class="field"><label for="n">Your name</label><input id="n" name="n" autocomplete="name" required></div>
+          <div class="field"><label for="o">Team or organisation</label><input id="o" name="o" autocomplete="organization"></div>
+        </div>
+        <div class="form-foot">
+          <button class="btn" type="submit">Send a brief</button>
+          <p class="form-msg" id="form-msg" role="status">Opens your email app with this brief filled in. Nothing is sent until you press send there.</p>
+        </div>
+      </form>
+    </div>
+    <div class="xp" data-sc-in>
+      <ol>
+        <li><span>Mar 2023 to now</span><b>Lead Data Analyst, APCFSS</b>Analytics and Power BI team lead for Finance and Planning, Government of Andhra Pradesh.</li>
+        <li><span>2020 to 2023</span><b>Data Analyst, Exceloid Soft Systems</b>Airflow, Spark, Kafka and AWS pipelines, streaming about 1 TB an hour.</li>
+        <li><span>2019 to 2020</span><b>Statistician, Choice Foundation</b>Clinical-trial statistics for children's health with healthcare and psychology teams, 500+ participants.</li>
+        <li><span>2013 to 2017</span><b>B.Sc. Mathematics and Statistics</b>Osmania University.</li>
+      </ol>
+      <p class="xp__note"><b>Stack.</b> Python, SQL, DAX. scikit-learn, LightGBM, XGBoost, PyTorch, TensorFlow, Hugging Face, SARIMAX, Prophet, difference-in-differences. Power BI, Streamlit, FastAPI, DuckDB, Polars, Spark, Airflow, Docker, AWS.</p>
+      <nav class="links" aria-label="Elsewhere">
+        <a href="https://jagadish-alavala.github.io/Jagadish_Alavala_Portfolio.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a href="https://www.linkedin.com/in/jagadish-alavala" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Jagadish-Alavala/t20-cricket-analytics" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:alavalajagadish@gmail.com">alavalajagadish@gmail.com</a>
+      </nav>
+    </div>
+  </section>
+
+</main>
+
+<div class="statusbar" role="contentinfo">
+  <span><span class="dot" aria-hidden="true"></span><b data-status>Forecast</b></span>
+  <span class="hide-sm">sample data · labelled</span>
+  <span class="push">Jagadish Alavala · data science</span>
 </div>
-<div class="stats">
-<div class="stat"><b>1.17M+</b><span>deliveries analyzed (2008&ndash;26)</span></div>
-<div class="stat"><b>5,256</b><span>men's T20 matches &middot; 11 leagues</span></div>
-<div class="stat"><b>r = 0.997</b><span>WPA vs published reference</span></div>
-<div class="stat"><b>0.857</b><span>win-prob AUC (out of sample)</span></div>
-<div class="stat"><b>7+ yrs</b><span>production ML &amp; analytics</span></div>
-</div>
-</div></div>
 
-<section id="cricket"><div class="wrap">
-<div class="kicker">Cricket &amp; sports analytics</div>
-<h2>Built for coaches, analysts, and franchise GMs.</h2>
-<p class="sub">Every tool below is live, out-of-sample validated, and honest about sample-size limits (e.g., no 5-ball batter-vs-bowler H2Hs—everything runs at bowler-type, line/length, and game-state level).</p>
-
-<div class="feat"><div class="txt">
-<h3>Live T20 Cricket Analytics Platform (11 Leagues, Daily Refresh)</h3>
-<p>Full-stack Streamlit suite covering <b style="color:var(--ink)">IPL, T20Is, BBL, T20 Blast, CPL, SMAT, ILT20, MLC, and TNPL</b>. Includes <b style="color:var(--ink)">Batter &amp; Bowler Explorers</b> with commentary-parsed line &times; length pitch maps (99% agreement with Cricket Australia fields), wagon wheels, catch maps, Shot Quality (Intent &amp; Efficacy), and Delivery Quality (Plan vs Execution).</p>
-<div class="metric"><div><b>17,318</b><span>player-seasons rated</span></div><div><b>99%</b><span>commentary tag accuracy vs CA</span></div></div>
-<div class="tech"><span>Python</span><span>Streamlit</span><span>PyArrow / Parquet</span><span>SQLite</span><span>Altair</span><span>XGBoost</span></div>
-<div class="feat-cta"><a class="btn" href="https://t20-cricket-analytics.streamlit.app/" target="_blank">Open live app</a><a class="btn ghost" href="https://github.com/Jagadish-Alavala/t20-cricket-analytics" target="_blank">View code</a></div>
-</div><div><img class="shot" src="assets/batter_explorer.png" alt="Batter Explorer showing pitch metrics, rankings, and situational RAA/WPA"><div class="cap">Batter Explorer: situational RAA/WAA/Impact/WPA, rankings, and getting-started curve</div></div></div>
-
-<div class="feat rev"><div><img class="shot" src="assets/match_pack.png" alt="Opposition Match Pack with batter vs bowling style RAA heatmap"><div class="cap">Opposition Match Pack: XI vs bowling-style RAA/100 heatmap &amp; printable HTML brief</div></div>
-<div class="txt">
-<h3>Coach Match-Day Workflow: Venue Brief, Match Pack &amp; Batting Order</h3>
-<p>Built around how coaching staff prep on Match Day -1: <b style="color:var(--ink)">Venue &amp; Conditions</b> (ground par, 1st vs 2nd innings RPO, pace vs spin by phase), <b style="color:var(--ink)">Opposition Match Pack</b> (auto-fills a team's XI, builds a Batters &times; Bowling-Style heatmap + 1-click printable HTML brief), and <b style="color:var(--ink)">Who Bats Next</b> (bowler-aware entry advisor).</p>
-<div class="metric"><div><b>r = 0.63</b><span>zone control edge persistence</span></div><div><b>1-click</b><span>printable coach match brief</span></div></div>
-<div class="tech"><span>Zone modelling</span><span>Shrinkage</span><span>Venue par</span><span>HTML match briefs</span></div>
-</div></div>
-
-<div class="feat"><div class="txt">
-<h3>Franchise Auction, Combined Value &amp; Role Replacement Scout</h3>
-<p>For retention and auction calls: season-by-season <b style="color:var(--ink)">WPA, RAA, WAA, and Impact</b> for batters, bowlers, and <b style="color:var(--ink)">combined all-rounders</b> across 11 leagues, plus a <b style="color:var(--ink)">Role &amp; Replacement Scout</b> that finds phase specialists (PP, Middle, Death) and ranks statistical replacements across feeder leagues like SMAT, BBL, and T20 Blast.</p>
-<div class="metric"><div><b>11 leagues</b><span>cross-league scouting pool</span></div><div><b>3-yr + career</b><span>recency-weighted comparisons</span></div></div>
-<div class="tech"><span>WPA / RAA</span><span>All-rounder valuation</span><span>Role similarity</span><span>Out-of-sample checks</span></div>
-</div><div><img class="shot" src="assets/role_scout.png" alt="Role and replacement scout across 11 leagues"><div class="cap">Role &amp; Replacement Scout: phase specialists across IPL, SMAT, BBL, Blast &amp; CPL</div></div></div>
-
-<div class="feat rev"><div><img class="shot" src="assets/venue_brief.png" alt="Venue and conditions brief"><div class="cap">Venue &amp; Conditions Brief: phase economy, wicket rates, and ground par</div></div>
-<div class="txt">
-<h3>Impact Player Rule — Causal Difference-in-Differences Study</h3>
-<p>Evaluated the IPL Impact Player rule across <b style="color:var(--ink)">2,017 full-length matches (2019&ndash;2026)</b> against non-rule control leagues (T20 Blast, CPL) plus SMAT's on/off natural experiment, bootstrapped over matches.</p>
-<p style="margin-top:8px"><b style="color:var(--ink)">For a franchise:</b> Top-3 strike rate rose (+17 SR, +6.9 RAA/100) without increasing wins (-0.01 WPA/100). The clearest effect is on bowling: top-7 batters' bowling share dropped from <b style="color:var(--ink)">25% &rarr; 13% (-7.8 points, 95% range -9.6 to -6.0)</b>, so when pricing a batter who bowls, expect fewer overs from him than his pre-rule record suggests.</p>
-<div class="metric"><div><b>2,017</b><span>matches in DiD study</span></div><div><b>25% &rarr; 13%</b><span>top-7 bowling share</span></div></div>
-<div class="tech"><span>Diff-in-Diff</span><span>Match bootstrap CIs</span><span>Causal inference</span></div>
-<div class="feat-cta"><a class="btn blue" href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html" target="_blank">Read full interactive study &rarr;</a></div>
-</div></div>
-
-<div class="feat"><div class="txt">
-<h3>Impact Metrics Validation &amp; Elite Batter / Bowler Index (EBI v2)</h3>
-<p>Tested <b style="color:var(--ink)">six impact metrics against winning and year-to-year repeatability</b>. The finding is contrarian and validated: RAA against a simple over-by-over baseline beat complex models; my expected-runs model sits within <b style="color:var(--ink)">3&ndash;4% MAE of a commercial vendor (18.81 vs 18.3)</b>; and a Duckworth-Lewis power-law win-probability model beat LightGBM out-of-sample (<b style="color:var(--ink)">0.857 vs 0.767 AUC</b>).</p>
-<div class="metric"><div><b>0.857</b><span>DL win-prob AUC (beat ML)</span></div><div><b>18.81</b><span>expected-runs MAE vs 28.22 naive</span></div></div>
-<div class="tech"><span>LightGBM</span><span>XGBoost</span><span>Walk-forward backtest</span><span>PCA / Logistic</span></div>
-</div><div><img class="shot" src="assets/movers.png" alt="EBI v1 vs v2 movers and validation"><div class="cap">EBI v2 movers &amp; validation: match-winners rise when strike-rate &amp; win impact count</div></div></div>
-
-<h3 style="margin-top:28px;font-size:18px">Live interactive demo &mdash; Bowler's-end field-setting tool (77 batters)</h3>
-<p class="cap" style="text-align:left;margin:4px 0 0">Pick a batter. The field redraws to their scoring arcs and weak zones from the <b style="color:var(--ink)">bowler's end</b> (WK at top, B at bottom, matching TV/analytics pitch maps). Toggle <b>show dismissals</b> for the catch map.</p>
-<div class="demo"><div id="fs" style="font-family:system-ui,Arial;max-width:560px;margin:auto;background:#0d1a2b;color:#e5e7eb;padding:14px;border-radius:12px">
-<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">
-<label style="font-weight:600">Batter</label>
-<select id="sel" style="padding:6px 10px;font-size:15px;background:#16263a;color:#e5e7eb;border:1px solid #33475f;border-radius:6px"></select>
-<span id="hand" style="color:#94a3b8;font-size:13px"></span>
-<label style="margin-left:auto;font-size:13px;color:#cbd5e1;cursor:pointer"><input type="checkbox" id="showOuts"> show dismissals</label></div>
-<svg id="fld" viewBox="0 0 520 560" style="width:100%"></svg>
-<div style="display:flex;gap:16px;font-size:12px;margin:2px 0 4px 6px">
-<span><span style="color:#ffd23f">&#9679;</span> boundary rider</span>
-<span><span style="color:#4ade80">&#9679;</span> saver / deep</span>
-<span><span style="color:#f87171">&#9679;</span> catcher (weak zone)</span></div>
-<div id="plan" style="margin-top:2px;font-size:13.5px;line-height:1.5"></div>
-<div style="margin-top:5px;color:#7c8aa0;font-size:11px">Sector shade &amp; outside % = where the batter scores. Seen from the bowler's end: WK at the top, B = bowler at the bottom. IPL 2020-24, aggregate.</div></div>
+<script src="scrollcraft.js"></script>
 <script>
-const P={"AB de Villiers": {"hand": "RHB", "wagon": {"1": 3.8, "2": 9.1, "3": 18.1, "4": 19.3, "5": 17.2, "6": 21.0, "7": 6.4, "8": 5.1}, "outs": {"2": 2, "3": 2, "4": 2, "5": 1, "6": 8, "8": 2}, "plan_pace": "full (+4), outside off (+3)", "plan_spin": "back-of-a-length (-1), at the stumps (-0)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Aaron Finch": {"hand": "RHB", "wagon": {"1": 6.9, "2": 17.2, "3": 21.5, "4": 12.9, "5": 14.3, "6": 15.5, "7": 8.0, "8": 3.7}, "outs": {"1": 1, "5": 2, "6": 3, "7": 1, "8": 2}, "plan_pace": "back-of-a-length (-10), outside off (-7)", "plan_spin": "good length (-7), outside off (-5)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Abdul Samad": {"hand": "RHB", "wagon": {"1": 3.3, "2": 6.2, "3": 26.7, "4": 27.6, "5": 12.5, "6": 11.1, "7": 8.1, "8": 4.5}, "outs": {"1": 1, "3": 5, "4": 6, "5": 5, "6": 3, "7": 2, "8": 5}, "plan_pace": "full (-13), wide outside off (-10)", "plan_spin": "good length (+6), at the stumps (+0)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "Abhishek Sharma": {"hand": "LHB", "wagon": {"1": 5.5, "2": 10.0, "3": 19.9, "4": 9.2, "5": 17.0, "6": 21.7, "7": 9.1, "8": 7.5}, "outs": {"1": 6, "2": 3, "3": 7, "4": 5, "5": 11, "6": 6, "7": 3, "8": 4}, "plan_pace": "full (-3), down leg (-1)", "plan_spin": "full (-3), at the stumps (-1)", "weak_dir_pace": "DOWN_LEG"}, "Aiden Markram": {"hand": "RHB", "wagon": {"1": 4.2, "2": 4.7, "3": 21.6, "4": 18.5, "5": 12.1, "6": 24.0, "7": 11.4, "8": 3.4}, "outs": {"2": 1, "3": 6, "4": 3, "5": 4, "6": 5, "8": 3}, "plan_pace": "full (+6), outside off (+8)", "plan_spin": "back-of-a-length (+1), at the stumps (+2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Ajinkya Rahane": {"hand": "RHB", "wagon": {"1": 5.9, "2": 15.8, "3": 22.8, "4": 14.0, "5": 7.2, "6": 17.2, "7": 7.7, "8": 9.4}, "outs": {"1": 1, "2": 3, "3": 4, "4": 7, "5": 2, "6": 3, "7": 3, "8": 4}, "plan_pace": "back-of-a-length (-4), outside off (-2)", "plan_spin": "back-of-a-length (-1), outside off (-1)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Ambati Rayudu": {"hand": "RHB", "wagon": {"1": 8.4, "2": 10.5, "3": 19.8, "4": 15.4, "5": 8.9, "6": 16.5, "7": 11.7, "8": 8.8}, "outs": {"1": 3, "2": 1, "3": 4, "4": 4, "5": 4, "6": 4, "7": 3, "8": 3}, "plan_pace": "back-of-a-length (-4), at the stumps (-2)", "plan_spin": "back-of-a-length (-1), at the stumps (+1)", "weak_dir_pace": "ON_THE_STUMPS"}, "Andre Russell": {"hand": "RHB", "wagon": {"1": 5.5, "2": 5.8, "3": 28.9, "4": 20.7, "5": 10.5, "6": 13.4, "7": 6.9, "8": 8.3}, "outs": {"1": 1, "2": 4, "3": 3, "4": 6, "5": 2, "6": 5, "7": 5, "8": 5}, "plan_pace": "yorker (-12), outside off (-12)", "plan_spin": "full (-9), at the stumps (-7)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Axar Patel": {"hand": "LHB", "wagon": {"1": 4.7, "2": 7.1, "3": 17.6, "4": 14.5, "5": 24.8, "6": 20.1, "7": 6.7, "8": 4.6}, "outs": {"1": 2, "2": 1, "3": 3, "4": 3, "5": 9, "6": 3, "7": 4, "8": 2}, "plan_pace": "good length (+0), at the stumps (-1)", "plan_spin": "full (-3), outside off (-0)", "weak_dir_pace": "ON_THE_STUMPS"}, "Ayush Badoni": {"hand": "RHB", "wagon": {"1": 9.6, "2": 14.2, "3": 27.1, "4": 17.2, "5": 7.1, "6": 11.2, "7": 8.4, "8": 5.2}, "outs": {"1": 1, "2": 3, "3": 2, "4": 3, "5": 5, "6": 3, "8": 2}, "plan_pace": "good length (+1), outside off (-0)", "plan_spin": "good length (-1), outside off (-4)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Cameron Green": {"hand": "RHB", "wagon": {"1": 0.6, "2": 5.1, "3": 17.7, "4": 23.2, "5": 18.7, "6": 20.2, "7": 6.9, "8": 7.6}, "outs": {"3": 5, "4": 2, "6": 3, "8": 2}, "plan_pace": "back-of-a-length (-5), at the stumps (-4)", "plan_spin": "good length (-3), at the stumps (-2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Chris Gayle": {"hand": "LHB", "wagon": {"1": 4.4, "2": 5.0, "3": 12.7, "4": 13.5, "5": 25.8, "6": 20.0, "7": 9.6, "8": 9.1}, "outs": {"1": 2, "3": 4, "4": 2, "5": 2, "8": 1}, "plan_pace": "back-of-a-length (-5), outside off (-4)", "plan_spin": "good length (-0), at the stumps (-1)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "David Miller": {"hand": "LHB", "wagon": {"1": 9.5, "2": 4.9, "3": 20.6, "4": 10.7, "5": 20.0, "6": 20.9, "7": 9.2, "8": 4.2}, "outs": {"1": 2, "2": 2, "3": 3, "4": 2, "5": 5, "6": 4, "7": 1}, "plan_pace": "good length (+1), at the stumps (+2)", "plan_spin": "full (+0), at the stumps (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "David Warner": {"hand": "LHB", "wagon": {"1": 6.2, "2": 9.6, "3": 19.1, "4": 8.9, "5": 11.5, "6": 26.6, "7": 11.1, "8": 7.0}, "outs": {"1": 10, "2": 2, "3": 4, "4": 4, "5": 9, "6": 4, "7": 1, "8": 3}, "plan_pace": "good length (+2), at the stumps (-1)", "plan_spin": "full (-0), at the stumps (-0)", "weak_dir_pace": "ON_THE_STUMPS"}, "Deepak Hooda": {"hand": "RHB", "wagon": {"1": 5.7, "2": 8.5, "3": 18.7, "4": 15.9, "5": 12.8, "6": 21.1, "7": 10.0, "8": 7.3}, "outs": {"1": 2, "2": 1, "3": 9, "4": 4, "5": 6, "6": 4, "7": 3, "8": 4}, "plan_pace": "full (-1), at the stumps (-2)", "plan_spin": "good length (+0), outside off (-1)", "weak_dir_pace": "ON_THE_STUMPS"}, "Devdutt Padikkal": {"hand": "LHB", "wagon": {"1": 9.8, "2": 12.8, "3": 18.0, "4": 12.1, "5": 9.4, "6": 17.3, "7": 11.8, "8": 8.7}, "outs": {"1": 12, "2": 2, "3": 6, "4": 4, "5": 4, "6": 8, "7": 3, "8": 1}, "plan_pace": "back-of-a-length (-4), at the stumps (-4)", "plan_spin": "full (-3), outside off (-2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Devon Conway": {"hand": "LHB", "wagon": {"1": 8.4, "2": 7.7, "3": 12.4, "4": 8.5, "5": 18.5, "6": 18.4, "7": 15.3, "8": 10.9}, "outs": {"1": 1, "2": 1, "3": 1, "4": 3, "5": 1, "6": 1, "7": 3, "8": 1}, "plan_pace": "back-of-a-length (-2), at the stumps (+2)", "plan_spin": "full (-2), at the stumps (-2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Dinesh Karthik": {"hand": "RHB", "wagon": {"1": 8.7, "2": 16.6, "3": 25.4, "4": 13.2, "5": 7.5, "6": 12.5, "7": 6.0, "8": 10.1}, "outs": {"1": 6, "2": 3, "3": 9, "4": 2, "5": 2, "6": 4, "7": 3, "8": 7}, "plan_pace": "good length (-4), wide outside off (-5)", "plan_spin": "good length (-6), at the stumps (-6)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "Eoin Morgan": {"hand": "LHB", "wagon": {"1": 9.6, "2": 9.3, "3": 15.1, "4": 15.2, "5": 11.6, "6": 22.9, "7": 11.1, "8": 5.3}, "outs": {"1": 5, "3": 2, "4": 3, "5": 2, "6": 2, "7": 5, "8": 2}, "plan_pace": "full (-3), at the stumps (-8)", "plan_spin": "good length (-6), outside off (-4)", "weak_dir_pace": "ON_THE_STUMPS"}, "Faf du Plessis": {"hand": "RHB", "wagon": {"1": 7.0, "2": 7.0, "3": 23.6, "4": 16.9, "5": 15.4, "6": 20.7, "7": 5.2, "8": 4.3}, "outs": {"1": 10, "2": 2, "3": 8, "4": 13, "5": 4, "6": 11, "7": 5, "8": 10}, "plan_pace": "yorker (-4), down leg (-2)", "plan_spin": "good length (-0), at the stumps (+1)", "weak_dir_pace": "DOWN_LEG"}, "Glenn Maxwell": {"hand": "RHB", "wagon": {"1": 5.1, "2": 11.2, "3": 21.5, "4": 17.4, "5": 7.2, "6": 18.6, "7": 9.9, "8": 9.1}, "outs": {"1": 3, "2": 5, "3": 4, "4": 7, "5": 4, "6": 4, "7": 4, "8": 6}, "plan_pace": "back-of-a-length (-5), outside off (-3)", "plan_spin": "back-of-a-length (-3), outside off (-3)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Hardik Pandya": {"hand": "RHB", "wagon": {"1": 2.4, "2": 6.6, "3": 22.9, "4": 20.1, "5": 15.6, "6": 18.8, "7": 7.5, "8": 6.1}, "outs": {"1": 1, "2": 1, "3": 6, "4": 9, "5": 7, "6": 6, "7": 3, "8": 9}, "plan_pace": "full toss (-1), wide outside off (-2)", "plan_spin": "back-of-a-length (+1), at the stumps (+4)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "Heinrich Klaasen": {"hand": "RHB", "wagon": {"1": 4.4, "2": 6.4, "3": 28.7, "4": 20.9, "5": 17.5, "6": 14.8, "7": 5.1, "8": 2.2}, "outs": {"3": 2, "4": 4, "5": 3, "6": 2, "7": 2, "8": 1}, "plan_pace": "good length (+0), outside off (+4)", "plan_spin": "good length (+3), outside off (+2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Ishan Kishan": {"hand": "LHB", "wagon": {"1": 8.1, "2": 7.9, "3": 11.5, "4": 12.5, "5": 19.5, "6": 24.1, "7": 10.5, "8": 6.0}, "outs": {"1": 18, "2": 2, "3": 6, "4": 2, "5": 8, "6": 10, "7": 3, "8": 1}, "plan_pace": "short (-4), down leg (-3)", "plan_spin": "back-of-a-length (-3), at the stumps (+1)", "weak_dir_pace": "DOWN_LEG"}, "Jason Roy": {"hand": "RHB", "wagon": {"1": 7.6, "2": 10.5, "3": 32.5, "4": 10.1, "5": 6.6, "6": 14.4, "7": 10.5, "8": 7.8}, "outs": {"1": 2, "2": 3, "3": 1, "4": 1, "5": 1, "8": 2}, "plan_pace": "back-of-a-length (-3), at the stumps (-4)", "plan_spin": "good length (-3), at the stumps (-3)", "weak_dir_pace": "ON_THE_STUMPS"}, "Jitesh Sharma": {"hand": "RHB", "wagon": {"1": 5.5, "2": 7.0, "3": 18.1, "4": 16.1, "5": 24.3, "6": 16.2, "7": 6.3, "8": 6.5}, "outs": {"2": 1, "3": 4, "4": 3, "5": 6, "6": 2, "7": 2, "8": 3}, "plan_pace": "back-of-a-length (-5), outside off (-7)", "plan_spin": "good length (-2), outside off (-2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Jonny Bairstow": {"hand": "RHB", "wagon": {"1": 8.1, "2": 12.8, "3": 26.9, "4": 13.6, "5": 7.3, "6": 15.5, "7": 9.3, "8": 6.5}, "outs": {"1": 3, "2": 3, "3": 4, "4": 4, "5": 4, "6": 2, "7": 1, "8": 4}, "plan_pace": "back-of-a-length (-5), outside off (-7)", "plan_spin": "back-of-a-length (-5), outside off (-3)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Jos Buttler": {"hand": "RHB", "wagon": {"1": 7.9, "2": 8.6, "3": 23.4, "4": 17.6, "5": 13.6, "6": 13.9, "7": 7.7, "8": 7.2}, "outs": {"1": 6, "2": 2, "3": 4, "4": 8, "5": 5, "6": 1, "7": 1, "8": 9}, "plan_pace": "yorker (-8), wide outside off (-5)", "plan_spin": "good length (+0), outside off (+1)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "KL Rahul": {"hand": "RHB", "wagon": {"1": 7.4, "2": 10.9, "3": 21.0, "4": 12.0, "5": 8.5, "6": 19.4, "7": 13.6, "8": 7.1}, "outs": {"1": 7, "2": 4, "3": 8, "4": 3, "5": 3, "6": 7, "7": 6, "8": 5}, "plan_pace": "full toss (+4), wide outside off (+2)", "plan_spin": "full (+4), at the stumps (+5)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "Kane Williamson": {"hand": "RHB", "wagon": {"1": 8.7, "2": 13.1, "3": 16.7, "4": 13.4, "5": 6.8, "6": 22.9, "7": 8.8, "8": 9.6}, "outs": {"1": 1, "2": 1, "3": 4, "4": 3, "5": 3, "6": 2, "7": 2, "8": 4}, "plan_pace": "good length (+0), at the stumps (-1)", "plan_spin": "back-of-a-length (+4), outside off (+6)", "weak_dir_pace": "ON_THE_STUMPS"}, "Kieron Pollard": {"hand": "RHB", "wagon": {"1": 5.5, "2": 11.4, "3": 26.2, "4": 21.5, "5": 17.4, "6": 10.4, "7": 1.4, "8": 6.4}, "outs": {"1": 1, "2": 3, "3": 3, "4": 5, "6": 2, "8": 2}, "plan_pace": "good length (-9), at the stumps (-6)", "plan_spin": "good length (-8), at the stumps (-6)", "weak_dir_pace": "ON_THE_STUMPS"}, "Krunal Pandya": {"hand": "LHB", "wagon": {"1": 5.0, "2": 11.0, "3": 14.0, "4": 16.5, "5": 21.2, "6": 14.7, "7": 10.7, "8": 6.9}, "outs": {"1": 4, "2": 1, "3": 3, "4": 4, "5": 9, "6": 7, "7": 1, "8": 3}, "plan_pace": "short (-6), down leg (-5)", "plan_spin": "back-of-a-length (-6), outside off (-4)", "weak_dir_pace": "DOWN_LEG"}, "Liam Livingstone": {"hand": "RHB", "wagon": {"1": 12.0, "2": 8.2, "3": 19.7, "4": 19.2, "5": 16.1, "6": 13.5, "7": 5.7, "8": 5.7}, "outs": {"1": 2, "2": 1, "3": 4, "4": 2, "5": 2, "6": 4, "8": 5}, "plan_pace": "full (-3), outside off (-7)", "plan_spin": "back-of-a-length (-4), at the stumps (-2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "M Shahrukh Khan": {"hand": "RHB", "wagon": {"1": 6.6, "2": 8.9, "3": 26.9, "4": 23.8, "5": 12.2, "6": 10.3, "7": 5.5, "8": 5.7}, "outs": {"2": 1, "3": 4, "4": 4, "6": 4, "8": 2}, "plan_pace": "good length (-4), outside off (-8)", "plan_spin": "good length (+3), outside off (-2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "MS Dhoni": {"hand": "RHB", "wagon": {"1": 8.6, "2": 14.3, "3": 21.5, "4": 14.9, "5": 8.9, "6": 18.0, "7": 8.3, "8": 5.5}, "outs": {"1": 6, "2": 2, "3": 3, "4": 2, "5": 4, "6": 3, "7": 1, "8": 3}, "plan_pace": "full (-1), at the stumps (-2)", "plan_spin": "good length (-7), outside off (-2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Mahipal Lomror": {"hand": "LHB", "wagon": {"1": 6.3, "2": 10.5, "3": 16.4, "4": 11.0, "5": 16.8, "6": 27.4, "7": 9.1, "8": 2.4}, "outs": {"1": 1, "2": 3, "3": 2, "4": 5, "5": 5, "6": 3, "7": 2, "8": 1}, "plan_pace": "full (-12), at the stumps (-6)", "plan_spin": "good length (+2), outside off (+1)", "weak_dir_pace": "ON_THE_STUMPS"}, "Manish Pandey": {"hand": "RHB", "wagon": {"1": 5.3, "2": 7.2, "3": 26.9, "4": 25.2, "5": 12.5, "6": 12.7, "7": 4.7, "8": 5.6}, "outs": {"1": 1, "3": 4, "4": 9, "5": 8, "6": 1, "8": 3}, "plan_pace": "full (+2), at the stumps (+7)", "plan_spin": "full (+1), at the stumps (+3)", "weak_dir_pace": "ON_THE_STUMPS"}, "Marcus Stoinis": {"hand": "RHB", "wagon": {"1": 6.0, "2": 8.6, "3": 23.9, "4": 19.2, "5": 15.8, "6": 14.6, "7": 6.8, "8": 5.2}, "outs": {"1": 4, "3": 7, "4": 6, "5": 6, "6": 4, "7": 5, "8": 8}, "plan_pace": "full (-3), at the stumps (+1)", "plan_spin": "good length (+2), at the stumps (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Mayank Agarwal": {"hand": "RHB", "wagon": {"1": 4.9, "2": 8.5, "3": 16.2, "4": 15.1, "5": 14.3, "6": 18.3, "7": 12.6, "8": 10.2}, "outs": {"1": 1, "2": 3, "3": 8, "4": 5, "5": 4, "6": 8, "7": 2, "8": 5}, "plan_pace": "short (-5), down leg (-1)", "plan_spin": "full (-7), at the stumps (-3)", "weak_dir_pace": "DOWN_LEG"}, "Mitchell Marsh": {"hand": "RHB", "wagon": {"1": 5.9, "2": 18.2, "3": 19.8, "4": 13.0, "5": 12.5, "6": 18.9, "7": 7.5, "8": 4.3}, "outs": {"1": 1, "2": 1, "3": 2, "4": 2, "5": 1, "6": 4, "8": 2}, "plan_pace": "back-of-a-length (-2), at the stumps (-2)", "plan_spin": "good length (-0), outside off (+1)", "weak_dir_pace": "ON_THE_STUMPS"}, "Moeen Ali": {"hand": "LHB", "wagon": {"1": 7.5, "2": 7.8, "3": 15.0, "4": 11.9, "5": 13.5, "6": 26.5, "7": 13.5, "8": 4.3}, "outs": {"1": 3, "2": 4, "3": 4, "4": 3, "5": 4, "6": 8, "7": 2, "8": 1}, "plan_pace": "short (-0), outside off (+0)", "plan_spin": "back-of-a-length (-8), at the stumps (-8)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Nicholas Pooran": {"hand": "LHB", "wagon": {"1": 6.3, "2": 10.5, "3": 17.2, "4": 11.2, "5": 11.7, "6": 24.9, "7": 12.9, "8": 5.5}, "outs": {"1": 8, "2": 4, "3": 6, "4": 5, "5": 4, "6": 4, "7": 6, "8": 3}, "plan_pace": "full (-4), outside off (-1)", "plan_spin": "full (-5), outside off (-5)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Nitish Rana": {"hand": "LHB", "wagon": {"1": 12.9, "2": 10.3, "3": 16.1, "4": 8.1, "5": 10.0, "6": 20.8, "7": 13.7, "8": 8.1}, "outs": {"1": 8, "2": 4, "3": 6, "4": 6, "5": 8, "6": 7, "7": 5, "8": 3}, "plan_pace": "back-of-a-length (-3), down leg (-5)", "plan_spin": "full (-5), at the stumps (-4)", "weak_dir_pace": "DOWN_LEG"}, "Phil Salt": {"hand": "RHB", "wagon": {"1": 6.9, "2": 8.5, "3": 22.1, "4": 6.3, "5": 17.2, "6": 24.9, "7": 8.5, "8": 5.6}, "outs": {"2": 1, "3": 2, "4": 3, "5": 2, "6": 2, "7": 3, "8": 2}, "plan_pace": "back-of-a-length (-7), at the stumps (-7)", "plan_spin": "good length (-1), outside off (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Prabhsimran Singh": {"hand": "RHB", "wagon": {"1": 12.3, "2": 13.2, "3": 18.8, "4": 13.9, "5": 11.9, "6": 14.1, "7": 9.8, "8": 6.0}, "outs": {"1": 2, "2": 1, "3": 3, "4": 5, "5": 4, "6": 4, "7": 2, "8": 5}, "plan_pace": "full (+0), outside off (+0)", "plan_spin": "good length (-5), at the stumps (-2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Prithvi Shaw": {"hand": "RHB", "wagon": {"1": 5.9, "2": 9.5, "3": 26.4, "4": 11.2, "5": 9.0, "6": 19.2, "7": 10.5, "8": 8.3}, "outs": {"1": 4, "2": 5, "3": 6, "4": 6, "5": 6, "6": 8, "7": 1, "8": 7}, "plan_pace": "full (+1), at the stumps (+1)", "plan_spin": "full (+0), at the stumps (+1)", "weak_dir_pace": "ON_THE_STUMPS"}, "Quinton de Kock": {"hand": "LHB", "wagon": {"1": 6.6, "2": 9.5, "3": 13.7, "4": 10.4, "5": 13.4, "6": 21.8, "7": 15.8, "8": 8.8}, "outs": {"1": 9, "2": 7, "3": 3, "4": 4, "5": 4, "6": 11, "7": 3, "8": 2}, "plan_pace": "back-of-a-length (-2), down leg (-2)", "plan_spin": "back-of-a-length (-7), outside off (-3)", "weak_dir_pace": "DOWN_LEG"}, "Rahul Tewatia": {"hand": "LHB", "wagon": {"1": 7.2, "2": 10.7, "3": 15.1, "4": 10.7, "5": 7.3, "6": 25.2, "7": 14.7, "8": 9.2}, "outs": {"1": 7, "3": 4, "4": 5, "5": 1, "6": 3, "7": 7}, "plan_pace": "full (-2), at the stumps (-2)", "plan_spin": "good length (-0), outside off (-1)", "weak_dir_pace": "ON_THE_STUMPS"}, "Rahul Tripathi": {"hand": "RHB", "wagon": {"1": 11.2, "2": 11.3, "3": 17.5, "4": 11.7, "5": 9.6, "6": 14.9, "7": 15.1, "8": 8.7}, "outs": {"1": 8, "2": 5, "3": 7, "4": 6, "5": 4, "6": 3, "7": 1, "8": 11}, "plan_pace": "full (-1), outside off (+1)", "plan_spin": "full (-4), outside off (-4)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Rajat Patidar": {"hand": "RHB", "wagon": {"1": 5.0, "2": 8.1, "3": 32.0, "4": 22.8, "5": 10.8, "6": 9.8, "7": 4.8, "8": 6.8}, "outs": {"1": 1, "2": 2, "3": 6, "4": 4, "5": 3, "6": 1, "7": 1, "8": 2}, "plan_pace": "good length (-1), at the stumps (-0)", "plan_spin": "full (-1), at the stumps (-3)", "weak_dir_pace": "ON_THE_STUMPS"}, "Ravichandran Ashwin": {"hand": "RHB", "wagon": {"1": 4.9, "2": 5.2, "3": 32.2, "4": 16.2, "5": 8.2, "6": 11.1, "7": 12.5, "8": 9.6}, "outs": {"1": 1, "2": 1, "3": 4, "4": 4, "5": 1, "6": 6, "7": 3, "8": 3}, "plan_pace": "good length (-3), outside off (-5)", "plan_spin": "good length (-10), at the stumps (-8)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Ravindra Jadeja": {"hand": "LHB", "wagon": {"1": 7.5, "2": 8.9, "3": 9.7, "4": 11.6, "5": 20.3, "6": 22.5, "7": 13.5, "8": 6.0}, "outs": {"1": 3, "2": 1, "3": 3, "4": 3, "5": 4, "6": 7, "7": 3, "8": 1}, "plan_pace": "full toss (+0), down leg (-1)", "plan_spin": "good length (-5), at the stumps (-1)", "weak_dir_pace": "DOWN_LEG"}, "Rinku Singh": {"hand": "LHB", "wagon": {"1": 8.6, "2": 8.4, "3": 17.8, "4": 9.3, "5": 17.1, "6": 18.7, "7": 12.8, "8": 7.3}, "outs": {"1": 4, "3": 2, "4": 3, "5": 4, "6": 3, "7": 3, "8": 2}, "plan_pace": "short (-3), outside off (-0)", "plan_spin": "full (+1), outside off (+1)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Rishabh Pant": {"hand": "LHB", "wagon": {"1": 5.7, "2": 12.0, "3": 14.9, "4": 10.1, "5": 12.9, "6": 20.2, "7": 13.6, "8": 10.6}, "outs": {"1": 5, "2": 3, "3": 5, "4": 3, "5": 9, "6": 2, "7": 6, "8": 3}, "plan_pace": "full (-4), wide outside off (-6)", "plan_spin": "full (-4), down leg (-4)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "Riyan Parag": {"hand": "RHB", "wagon": {"1": 3.9, "2": 8.7, "3": 29.1, "4": 15.3, "5": 10.9, "6": 16.1, "7": 8.3, "8": 7.7}, "outs": {"1": 3, "2": 2, "3": 9, "4": 7, "5": 6, "6": 3, "7": 2, "8": 3}, "plan_pace": "full (-4), outside off (-3)", "plan_spin": "full (-1), at the stumps (+1)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Robin Uthappa": {"hand": "RHB", "wagon": {"1": 12.0, "2": 12.8, "3": 25.0, "4": 16.6, "5": 5.0, "6": 11.5, "7": 6.7, "8": 10.5}, "outs": {"2": 4, "3": 8, "4": 3, "5": 3, "7": 1, "8": 1}, "plan_pace": "good length (-0), outside off (-2)", "plan_spin": "good length (-4), outside off (-2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Rohit Sharma": {"hand": "RHB", "wagon": {"1": 10.6, "2": 15.1, "3": 24.6, "4": 12.0, "5": 8.8, "6": 12.3, "7": 9.5, "8": 7.1}, "outs": {"1": 8, "2": 5, "3": 8, "4": 13, "5": 7, "6": 4, "7": 4, "8": 12}, "plan_pace": "back-of-a-length (-6), at the stumps (-4)", "plan_spin": "good length (+0), at the stumps (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Ruturaj Gaikwad": {"hand": "RHB", "wagon": {"1": 5.7, "2": 11.7, "3": 21.7, "4": 13.1, "5": 11.3, "6": 15.8, "7": 12.8, "8": 7.9}, "outs": {"1": 3, "2": 4, "3": 9, "4": 6, "5": 5, "6": 3, "7": 4, "8": 12}, "plan_pace": "full (+5), at the stumps (+6)", "plan_spin": "back-of-a-length (+4), at the stumps (+5)", "weak_dir_pace": "ON_THE_STUMPS"}, "Sai Sudharsan": {"hand": "LHB", "wagon": {"1": 7.2, "2": 9.1, "3": 15.6, "4": 8.2, "5": 13.0, "6": 24.2, "7": 11.8, "8": 10.9}, "outs": {"1": 4, "3": 2, "4": 4, "5": 1, "6": 3, "7": 2}, "plan_pace": "short (+1), at the stumps (-3)", "plan_spin": "back-of-a-length (+3), outside off (+6)", "weak_dir_pace": "ON_THE_STUMPS"}, "Sam Curran": {"hand": "LHB", "wagon": {"1": 5.3, "2": 10.1, "3": 18.3, "4": 8.7, "5": 17.9, "6": 25.9, "7": 8.7, "8": 5.1}, "outs": {"1": 4, "2": 1, "4": 6, "5": 3, "6": 6, "8": 2}, "plan_pace": "good length (-1), at the stumps (+1)", "plan_spin": "full (+4), outside off (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Sanju Samson": {"hand": "RHB", "wagon": {"1": 5.2, "2": 5.3, "3": 22.4, "4": 15.7, "5": 17.2, "6": 15.2, "7": 11.8, "8": 7.1}, "outs": {"1": 3, "2": 2, "3": 9, "4": 14, "5": 7, "6": 7, "7": 5, "8": 6}, "plan_pace": "back-of-a-length (+5), at the stumps (+4)", "plan_spin": "full (+1), at the stumps (+4)", "weak_dir_pace": "ON_THE_STUMPS"}, "Shahbaz Ahmed": {"hand": "LHB", "wagon": {"1": 7.1, "2": 14.2, "3": 15.0, "4": 7.5, "5": 11.8, "6": 24.3, "7": 11.2, "8": 9.0}, "outs": {"2": 2, "3": 1, "4": 2, "5": 6, "6": 6, "7": 1, "8": 3}, "plan_pace": "full (-3), at the stumps (-8)", "plan_spin": "full (-4), at the stumps (-5)", "weak_dir_pace": "ON_THE_STUMPS"}, "Shikhar Dhawan": {"hand": "LHB", "wagon": {"1": 7.5, "2": 13.6, "3": 16.1, "4": 9.0, "5": 9.3, "6": 22.4, "7": 12.4, "8": 9.7}, "outs": {"1": 9, "2": 3, "3": 5, "4": 2, "5": 6, "6": 4, "7": 2, "8": 6}, "plan_pace": "good length (-2), down leg (-0)", "plan_spin": "back-of-a-length (-3), at the stumps (-2)", "weak_dir_pace": "DOWN_LEG"}, "Shimron Hetmyer": {"hand": "LHB", "wagon": {"1": 3.5, "2": 6.3, "3": 14.9, "4": 14.3, "5": 24.5, "6": 24.1, "7": 7.0, "8": 5.6}, "outs": {"1": 2, "2": 1, "3": 7, "4": 3, "5": 8, "6": 7, "7": 1}, "plan_pace": "back-of-a-length (-8), down leg (-6)", "plan_spin": "good length (-5), at the stumps (-5)", "weak_dir_pace": "DOWN_LEG"}, "Shivam Dube": {"hand": "LHB", "wagon": {"1": 5.3, "2": 5.8, "3": 12.8, "4": 15.9, "5": 20.8, "6": 24.3, "7": 8.8, "8": 6.4}, "outs": {"1": 8, "2": 1, "3": 3, "4": 6, "5": 7, "6": 7, "7": 1, "8": 3}, "plan_pace": "good length (-2), at the stumps (-0)", "plan_spin": "back-of-a-length (-6), at the stumps (-5)", "weak_dir_pace": "ON_THE_STUMPS"}, "Shreyas Iyer": {"hand": "RHB", "wagon": {"1": 6.8, "2": 11.0, "3": 21.4, "4": 15.0, "5": 10.0, "6": 16.5, "7": 12.0, "8": 7.3}, "outs": {"1": 3, "2": 1, "3": 6, "4": 8, "5": 7, "6": 5, "7": 2, "8": 3}, "plan_pace": "short (+4), at the stumps (+3)", "plan_spin": "good length (+1), at the stumps (+0)", "weak_dir_pace": "ON_THE_STUMPS"}, "Shubman Gill": {"hand": "RHB", "wagon": {"1": 6.1, "2": 10.1, "3": 26.6, "4": 16.3, "5": 12.9, "6": 16.5, "7": 8.5, "8": 3.0}, "outs": {"1": 3, "2": 3, "3": 9, "4": 15, "5": 10, "6": 10, "7": 3, "8": 2}, "plan_pace": "full (+4), wide outside off (+2)", "plan_spin": "full (+6), at the stumps (+8)", "weak_dir_pace": "WIDE_OUTSIDE_OFFSTUMP"}, "Steven Smith": {"hand": "RHB", "wagon": {"1": 9.3, "2": 16.0, "3": 26.6, "4": 8.0, "5": 5.8, "6": 12.3, "7": 11.9, "8": 10.2}, "outs": {"1": 2, "2": 1, "3": 3, "4": 1, "5": 1, "6": 1, "7": 2, "8": 3}, "plan_pace": "full (-2), outside off (-1)", "plan_spin": "good length (+5), outside off (+2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Sunil Narine": {"hand": "LHB", "wagon": {"1": 8.9, "2": 7.5, "3": 17.2, "4": 16.6, "5": 16.0, "6": 17.9, "7": 13.0, "8": 2.9}, "outs": {"1": 2, "2": 2, "3": 7, "4": 7, "5": 4, "6": 9, "8": 2}, "plan_pace": "good length (-19), outside off (-14)", "plan_spin": "good length (-10), at the stumps (-12)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Suryakumar Yadav": {"hand": "RHB", "wagon": {"1": 11.4, "2": 16.4, "3": 19.2, "4": 10.2, "5": 8.5, "6": 16.6, "7": 8.4, "8": 9.4}, "outs": {"1": 7, "2": 4, "3": 7, "4": 9, "5": 6, "6": 3, "7": 3, "8": 10}, "plan_pace": "short (-2), outside off (+3)", "plan_spin": "full (-2), outside off (+1)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Tilak Varma": {"hand": "LHB", "wagon": {"1": 8.4, "2": 7.1, "3": 12.3, "4": 14.2, "5": 11.3, "6": 22.5, "7": 14.3, "8": 9.9}, "outs": {"1": 6, "2": 1, "3": 3, "4": 3, "5": 3, "6": 2, "7": 2}, "plan_pace": "good length (-1), at the stumps (-3)", "plan_spin": "back-of-a-length (-0), at the stumps (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Tim David": {"hand": "RHB", "wagon": {"1": 1.7, "2": 13.4, "3": 27.3, "4": 22.2, "5": 13.4, "6": 14.6, "7": 4.1, "8": 3.5}, "outs": {"2": 1, "3": 5, "4": 2, "5": 7, "6": 2, "7": 1}, "plan_pace": "good length (-4), outside off (-1)", "plan_spin": "good length (-0), outside off (+2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Venkatesh Iyer": {"hand": "LHB", "wagon": {"1": 8.8, "2": 7.6, "3": 16.0, "4": 11.5, "5": 14.8, "6": 20.4, "7": 12.8, "8": 8.0}, "outs": {"1": 6, "3": 7, "4": 2, "5": 2, "6": 6, "7": 3, "8": 4}, "plan_pace": "short (-2), outside off (-1)", "plan_spin": "good length (-6), outside off (-7)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}, "Vijay Shankar": {"hand": "RHB", "wagon": {"1": 7.5, "2": 10.1, "3": 27.6, "4": 18.1, "5": 13.3, "6": 11.9, "7": 6.0, "8": 5.5}, "outs": {"3": 3, "4": 2, "5": 3, "6": 1, "7": 2, "8": 6}, "plan_pace": "full (-4), at the stumps (-4)", "plan_spin": "full (+3), outside off (+2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Virat Kohli": {"hand": "RHB", "wagon": {"1": 6.1, "2": 11.1, "3": 25.5, "4": 15.6, "5": 11.7, "6": 16.3, "7": 7.0, "8": 6.6}, "outs": {"1": 6, "2": 3, "3": 14, "4": 3, "5": 3, "6": 6, "7": 5, "8": 9}, "plan_pace": "short (+2), down leg (+4)", "plan_spin": "back-of-a-length (-0), at the stumps (+3)", "weak_dir_pace": "DOWN_LEG"}, "Wriddhiman Saha": {"hand": "RHB", "wagon": {"1": 9.4, "2": 12.5, "3": 23.6, "4": 9.9, "5": 9.9, "6": 15.8, "7": 11.2, "8": 7.7}, "outs": {"1": 1, "2": 7, "3": 5, "4": 4, "5": 5, "6": 3, "7": 3, "8": 5}, "plan_pace": "back-of-a-length (-5), at the stumps (-4)", "plan_spin": "good length (-1), outside off (-2)", "weak_dir_pace": "ON_THE_STUMPS"}, "Yashasvi Jaiswal": {"hand": "LHB", "wagon": {"1": 9.9, "2": 13.9, "3": 18.4, "4": 9.4, "5": 13.9, "6": 18.8, "7": 9.2, "8": 6.5}, "outs": {"1": 13, "2": 3, "3": 8, "4": 7, "5": 4, "6": 3, "7": 4, "8": 1}, "plan_pace": "back-of-a-length (-6), outside off (-5)", "plan_spin": "full (-0), outside off (-2)", "weak_dir_pace": "OUTSIDE_OFFSTUMP"}}, NAMES=["AB de Villiers", "Aaron Finch", "Abdul Samad", "Abhishek Sharma", "Aiden Markram", "Ajinkya Rahane", "Ambati Rayudu", "Andre Russell", "Axar Patel", "Ayush Badoni", "Cameron Green", "Chris Gayle", "David Miller", "David Warner", "Deepak Hooda", "Devdutt Padikkal", "Devon Conway", "Dinesh Karthik", "Eoin Morgan", "Faf du Plessis", "Glenn Maxwell", "Hardik Pandya", "Heinrich Klaasen", "Ishan Kishan", "Jason Roy", "Jitesh Sharma", "Jonny Bairstow", "Jos Buttler", "KL Rahul", "Kane Williamson", "Kieron Pollard", "Krunal Pandya", "Liam Livingstone", "M Shahrukh Khan", "MS Dhoni", "Mahipal Lomror", "Manish Pandey", "Marcus Stoinis", "Mayank Agarwal", "Mitchell Marsh", "Moeen Ali", "Nicholas Pooran", "Nitish Rana", "Phil Salt", "Prabhsimran Singh", "Prithvi Shaw", "Quinton de Kock", "Rahul Tewatia", "Rahul Tripathi", "Rajat Patidar", "Ravichandran Ashwin", "Ravindra Jadeja", "Rinku Singh", "Rishabh Pant", "Riyan Parag", "Robin Uthappa", "Rohit Sharma", "Ruturaj Gaikwad", "Sai Sudharsan", "Sam Curran", "Sanju Samson", "Shahbaz Ahmed", "Shikhar Dhawan", "Shimron Hetmyer", "Shivam Dube", "Shreyas Iyer", "Shubman Gill", "Steven Smith", "Sunil Narine", "Suryakumar Yadav", "Tilak Varma", "Tim David", "Venkatesh Iyer", "Vijay Shankar", "Virat Kohli", "Wriddhiman Saha", "Yashasvi Jaiswal"];
-const ZA={1:-157.5,2:-112.5,3:-67.5,4:-22.5,5:22.5,6:67.5,7:112.5,8:157.5};
-const ZN={1:"fine leg",2:"square leg",3:"mid-wkt",4:"long-on",5:"long-off",6:"cover",7:"point",8:"third man"};
-const CX=260, CY=270, R=190;
-function P2(a,f){a=(a+180)*Math.PI/180;return [CX+Math.sin(a)*f*R, CY-Math.cos(a)*f*R];}
-function draw(name){
- const p=P[name], mir=(p.hand==="LHB")?-1:1, w=p.wagon, mx=Math.max(...Object.values(w));
- let s=`<circle cx=${CX} cy=${CY} r=${R} fill="#0f1620" stroke="#fff" stroke-width=3 />`;
- for(let z=1;z<=8;z++){const a=ZA[z]*mir;
-   const[x0,y0]=P2(a-22.5,1),[x1,y1]=P2(a+22.5,1);
-   s+=`<path d="M${CX} ${CY} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="#f2b807" opacity=${(0.05+w[z]/mx*0.5).toFixed(2)} />`;}
- for(let k=0;k<8;k++){const t=k*45*Math.PI/180;s+=`<line x1=${CX} y1=${CY} x2=${(CX+Math.sin(t)*R).toFixed(1)} y2=${(CY-Math.cos(t)*R).toFixed(1)} stroke="#fff" stroke-width=1 opacity=.35 />`;}
- s+=`<circle cx=${CX} cy=${CY} r=${R*0.55} fill="none" stroke="#fff" stroke-width=1 stroke-dasharray="4 4" opacity=.32 />`;
- for(let z=1;z<=8;z++){const[x,y]=P2(ZA[z]*mir,1.17);
-   s+=`<text x=${x.toFixed(0)} y=${(y-3).toFixed(0)} font-size=11 fill="#fff" text-anchor="middle">${ZN[z]}</text>`;
-   s+=`<text x=${x.toFixed(0)} y=${(y+11).toFixed(0)} font-size=11 font-weight=700 fill="#ffd23f" text-anchor="middle">${w[z]}%</text>`;}
- s+=`<rect x=${CX-10} y=${CY-36} width=20 height=72 rx=2 fill="#c9a86a" opacity=.9 />`;
- [[180,"WK"],[0,"B"]].forEach(([a,t])=>{const[x,y]=P2(a,0.40);
-   s+=`<circle cx=${x.toFixed(0)} cy=${y.toFixed(0)} r=9 fill="#e2e8f0"/><text x=${x.toFixed(0)} y=${(y+3.5).toFixed(0)} font-size=8.5 font-weight=700 fill="#0d1a2b" text-anchor="middle">${t}</text>`;});
- const zs=Object.keys(w).map(Number).sort((a,b)=>w[b]-w[a]), F=[];
- zs.slice(0,3).forEach(z=>F.push({a:ZA[z]*mir,f:0.9,c:"#ffd23f"}));
- zs.slice(3,5).forEach(z=>F.push({a:ZA[z]*mir,f:0.72,c:"#4ade80"}));
- zs.slice(5,8).forEach(z=>F.push({a:ZA[z]*mir,f:0.46,c:"#4ade80"}));
- const wl={"OUTSIDE_OFFSTUMP":[155,0.44],"WIDE_OUTSIDE_OFFSTUMP":[125,0.42],"ON_THE_STUMPS":[-25,0.30],
-   "DOWN_LEG":[-155,0.44],"WIDE_DOWN_LEG":[-155,0.44]}[p.weak_dir_pace];
- if(wl)F.push({a:wl[0]*mir,f:wl[1],c:"#f87171"});
- if(document.getElementById("showOuts").checked && p.outs){
-   for(let z=1;z<=8;z++){const n=p.outs[z]||0;
-     for(let i=0;i<n;i++){const aj=ZA[z]*mir + (((i*67+z*31)%35)-17); const rf=0.44+(((i*53+z*19)%50)/100);
-       const[x,y]=P2(aj,rf); s+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=3.2 fill="#ff6b6b" stroke="#fff" stroke-width=0.4 opacity=0.85 />`;}}}
- F.forEach(f=>{const[x,y]=P2(f.a,f.f);s+=`<circle cx=${x.toFixed(0)} cy=${y.toFixed(0)} r=9 fill=${f.c} stroke="#0d1a2b" stroke-width=1.5 />`;});
- document.getElementById("fld").innerHTML=s;
- document.getElementById("hand").textContent=p.hand;
- document.getElementById("plan").innerHTML=`<b style="color:#f2b807">Bowling plan</b> &nbsp; vs pace: <span style="color:#fca5a5">${p.plan_pace}</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; vs spin: <span style="color:#fca5a5">${p.plan_spin}</span>`;
-}
-const sel=document.getElementById("sel");
-NAMES.forEach(n=>{const o=document.createElement("option");o.value=o.textContent=n;sel.appendChild(o);});
-sel.value=NAMES.includes("Rohit Sharma")?"Rohit Sharma":NAMES[0];
-sel.onchange=()=>draw(sel.value); document.getElementById("showOuts").onchange=()=>draw(sel.value); draw(sel.value);
-</script></div>
-</div></section>
+ScrollCraft.mount(document.body);
 
-<section id="memos"><div class="wrap">
-<div class="kicker">How teams use this</div>
-<h2>Three decisions the system answers in five seconds.</h2>
-<p class="sub">Coaches and GMs don't need raw code—they need clear, defensible answers before a match or auction.</p>
-<div class="grid3">
-<div class="card"><h3>1. Pre-match bowling &amp; field brief</h3><p>Open <span class="hi">Opposition match pack</span>, pick the opponent XI, and export a 1-page brief: which bowling styles trap their middle order (SLA/LB vs LWS), exact weak lengths, and boundary riders.<br><a href="https://t20-cricket-analytics.streamlit.app/match_pack" target="_blank" style="display:inline-block;margin-top:8px;font-size:13px">Open Match Pack &rarr;</a></p></div>
-<div class="card"><h3>2. Auction &amp; injury replacement</h3><p>Open <span class="hi">Role &amp; replacement scout</span>, filter for a Death Bowler or Middle-Overs Spin Hitter across SMAT, BBL, Blast &amp; CPL, and find the top statistical matches to any marquee player.<br><a href="https://t20-cricket-analytics.streamlit.app/role_scout" target="_blank" style="display:inline-block;margin-top:8px;font-size:13px">Open Role Scout &rarr;</a></p></div>
-<div class="card"><h3>3. Strategy &amp; rule shifts</h3><p>Impact Player DiD analysis shows paying for top-3 strike rate adds runs without adding wins, while specialist bowlers' overs became significantly scarcer.<br><a href="https://jagadish-alavala.github.io/t20-cricket-analytics/stories/impact_player.html" target="_blank" style="display:inline-block;margin-top:8px;font-size:13px">Read the study &rarr;</a></p></div>
-</div>
-</div></section>
+/* Set this before publishing. */
+const CONTACT_EMAIL = "alavalajagadish@gmail.com";
 
-<section id="public"><div class="wrap">
-<div class="kicker">Public-sector data science</div>
-<h2>Systems used at the senior-most level of state government.</h2>
-<p class="sub">Lead Data Analyst for the Finance and Planning departments, Government of Andhra Pradesh (via APCFSS), leading the analytics and Power BI team.</p>
-<div class="grid">
-<div class="card"><h3>Monthly Economic Report platform</h3><p>Built solo. Tracks the state's economy KPIs each month, with department remarks on the reasons behind any decline, and exports the review-ready report to PDF.<br><span style="font-size:12px;color:#6f819b">Streamlit &middot; PyJWT/RBAC &middot; AWS ECS</span></p></div>
-<div class="card"><h3>Revenue mobilization dashboards</h3><p>Receipt dashboards for the five revenue-earning departments plus a consolidated Finance Secretary view, refreshed daily from the state finance warehouse with drill-through.<br><span style="font-size:12px;color:#6f819b">Power BI &middot; SQL &middot; DAX</span></p></div>
-<div class="card"><h3>State finances &amp; peer-state benchmarking</h3><p>A single monthly view of state receipts and expenditure, and a finance booklet benchmarking the state against peer states on receipts, expenditure, deficit, and debt from RBI and CAG data.<br><span style="font-size:12px;color:#6f819b">Power BI &middot; Public finance</span></p></div>
-<div class="card"><h3>Swarna Andhra@2047 &amp; GSDP monitoring</h3><p>Led the team on target-versus-achievement monitoring across hundreds of KPIs from mandal to state level, plus GSDP, sector growth, and peer-state ranking.<br><span style="font-size:12px;color:#6f819b">Power BI &middot; DAX &middot; Geographic analysis</span></p></div>
-<div class="card"><h3>Welfare-scheme anomaly detection</h3><p>Audited beneficiary data across five direct-benefit schemes and flagged potentially irregular payments for review. Root-caused to eligibility mismatches, missing identity fields, and lack of unique identifiers.<br><span style="font-size:12px;color:#6f819b">Python &middot; entity resolution &middot; data quality</span></p></div>
-<div class="card"><h3>Fiscal forecasting &amp; NLP</h3><p>Long-range revenue forecasting with scenario simulations for a Pay Revision Commission, and a custom named-entity model for Indian legal documents built on Hugging Face transformers.<br><span style="font-size:12px;color:#6f819b">SARIMAX/Prophet &middot; LightGBM &middot; Transformers</span></p></div>
-</div></div></section>
+(() => {
+  // Sample chase: runs per over. Target 168. Finishes on 166.
+  const RUNS = [7,9,6,8,10,5,7,6,8,7,6,7,9,8,11,12,10,13,9,8];
+  const CUM = RUNS.reduce((a, r) => (a.push((a.at(-1) || 0) + r), a), []);
+  const TARGET = 168, OVERS = 20, MONTHS = ["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar"];
+  const WARN = 12; // over 12 == month 7.2
+  const W = 640, H = 300, L = 44, R = 16, T = 14, B = 34, YMAX = 180;
+  const x = o => L + (o / OVERS) * (W - L - R);
+  const y = v => H - B - (v / YMAX) * (H - T - B);
+  const cumAt = o => { if (o <= 0) return 0; const i = Math.min(Math.floor(o), OVERS); const base = i ? CUM[i - 1] : 0; return i >= OVERS ? CUM[OVERS - 1] : base + RUNS[i] * (o - i); };
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const ease = t => t * t * (3 - 2 * t);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-<section id="skills"><div class="wrap">
-<div class="kicker">Skills</div><h2>The stack.</h2>
-<div class="skills" style="margin-top:20px">
-<div><h4>Languages</h4><span class="t">Python</span><span class="t">SQL</span><span class="t">DAX / M</span></div>
-<div><h4>ML &amp; stats</h4><span class="t">scikit-learn</span><span class="t">LightGBM</span><span class="t">XGBoost</span><span class="t">PyTorch</span><span class="t">Diff-in-Diff</span><span class="t">SARIMAX</span><span class="t">Prophet</span><span class="t">Hugging Face</span></div>
-<div><h4>Data &amp; cloud</h4><span class="t">PyArrow / Parquet</span><span class="t">DuckDB</span><span class="t">Polars</span><span class="t">Power BI</span><span class="t">Airflow</span><span class="t">Spark</span><span class="t">AWS</span><span class="t">Docker</span></div>
-<div><h4>Delivery</h4><span class="t">Streamlit</span><span class="t">FastAPI</span><span class="t">Backtesting</span><span class="t">Altair / SVG</span><span class="t">Dashboards</span></div>
-</div></div></section>
+  function build(svg) {
+    svg.innerHTML = "";
+    const g = el("g", {});
+    // grid + y labels in both languages
+    for (let v = 0; v <= 180; v += 45) {
+      g.append(el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+      g.append(el("text", { class: "c", x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+      g.append(el("text", { class: "f", x: L - 8, y: y(v) + 4, "text-anchor": "end" }, Math.round(v / TARGET * 100)));
+    }
+    for (let o = 0; o <= OVERS; o += 5) g.append(el("text", { class: "c", x: x(o), y: H - 12, "text-anchor": "middle" }, o === 0 ? "over 0" : o));
+    MONTHS.forEach((m, i) => g.append(el("text", { class: "f", x: x((i + 0.5) / 12 * OVERS), y: H - 12, "text-anchor": "middle" }, m)));
+    const bars = el("g", {}); RUNS.forEach((r, i) => bars.append(el("rect", { class: "bar", x: x(i) + 3, width: x(1) - x(0) - 6, y: y(r * 2.2), height: y(0) - y(r * 2.2), opacity: 0 })));
+    g.append(bars);
+    g.append(el("path", { class: "req", d: `M${x(0)},${y(0)} L${x(OVERS)},${y(TARGET)}` }));
+    const proj = el("path", { class: "proj", d: "" });
+    const mark = el("line", { class: "mark", x1: x(WARN), x2: x(WARN), y1: T, y2: y(0), opacity: 0 });
+    const ml1 = el("text", { class: "mark-label c", x: x(WARN) + 6, y: T + 12 }, "over 12: projected short");
+    const ml2 = el("text", { class: "mark-label f", x: x(WARN) + 6, y: T + 12 }, "end of Oct: gap visible");
+    const worm = el("path", { class: "worm", d: "" });
+    const head = el("circle", { class: "head", r: 4.5, cx: x(0), cy: y(0) });
+    g.append(proj, mark, ml1, ml2, worm, head);
+    svg.append(g);
+    return { bars: [...bars.children], proj, mark, ml: [ml1, ml2], worm, head };
+  }
 
-<section id="experience"><div class="wrap">
-<div class="kicker">Experience &amp; education</div><h2>Where I've worked.</h2>
-<div class="tl" style="margin-top:20px">
-<div class="item"><div class="when">Mar 2023 &mdash; present</div><h3>Lead Data Analyst &middot; APCFSS (Govt. of Andhra Pradesh)</h3><p>Analytics and Power BI team lead for the Finance and Planning departments, Government of Andhra Pradesh. L1 technical interview panel for data analyst and data scientist hiring.</p></div>
-<div class="item"><div class="when">Oct 2020 &mdash; Feb 2023</div><h3>Data Analyst &middot; Exceloid Soft Systems</h3><p>Data engineering: Airflow, Spark, Kafka, AWS Glue/Redshift, streaming to ~1TB/hour.</p></div>
-<div class="item"><div class="when">Aug 2019 &mdash; Oct 2020</div><h3>Statistician &middot; Choice Foundation</h3><p>Clinical-trial statistics with healthcare and psychology teams, 500+ participants.</p></div>
-<div class="item"><div class="when">2013 &mdash; 2017</div><h3>B.Sc. Mathematics &amp; Statistics &middot; Osmania University</h3></div>
-</div>
-<div class="rec" style="margin-top:26px">
-<div><b>Recognized</b><p>by the NSDP Secretary, Government of India, for the Skills Census decision system.</p></div>
-<div><b>Cabinet-approved</b><p>Monthly Economic Report platform, reviewed by the Chief Minister each month.</p></div>
-<div><b>Live &amp; daily-updated</b><p>T20 Cricket Analytics app across 5,256 matches and 11 leagues, deployed on Streamlit Cloud.</p></div>
-</div></div></section>
+  function readout(dl) {
+    dl.innerHTML = "";
+    const rows = [["Runs","Receipts to date"],["Over","Month"],["Required rate","Required a month"],["Projected","Projected year end"]];
+    return rows.map(([c, f]) => {
+      const row = document.createElement("div"); row.className = "row";
+      row.innerHTML = `<dt><span class="c">${c}</span><span class="f">${f}</span></dt><dd>0</dd>`;
+      dl.append(row); return row.querySelector("dd");
+    });
+  }
 
-<section id="contact"><div class="wrap">
-<div class="kicker">Contact</div><h2>Let's talk.</h2>
-<p class="sub">Open to analyst, data scientist, and scouting/strategy roles with cricket franchises, coaching staffs, and sports analytics teams.</p>
-<div class="contact-cta">
-<a class="pill" href="mailto:alavalajagadish@gmail.com">&#9993;&nbsp; alavalajagadish@gmail.com</a>
-<a class="pill" href="https://www.linkedin.com/in/jagadish-alavala" target="_blank">in&nbsp; LinkedIn</a>
-<a class="pill" href="https://t20-cricket-analytics.streamlit.app/" target="_blank">&#127951;&nbsp; Live T20 App</a>
-<a class="pill" href="https://github.com/Jagadish-Alavala/t20-cricket-analytics" target="_blank">&#9733;&nbsp; GitHub &mdash; t20-cricket-analytics</a>
-<a class="pill" href="Jagadish_Alavala_Portfolio.pdf" download>&#8681;&nbsp; Resume (PDF)</a>
-</div></div></section>
+  function paint(s, dd, o, swap) {
+    o = clamp(o, 0, OVERS);
+    let d = `M${x(0)},${y(0)}`;
+    for (let i = 1; i <= Math.floor(o); i++) d += ` L${x(i)},${y(CUM[i - 1])}`;
+    const v = cumAt(o); d += ` L${x(o)},${y(v)}`;
+    s.worm.setAttribute("d", d);
+    s.head.setAttribute("cx", x(o)); s.head.setAttribute("cy", y(v));
+    s.bars.forEach((b, i) => b.setAttribute("opacity", clamp(o - i, 0, 1) * 0.9));
+    const warned = o >= WARN;
+    s.mark.setAttribute("opacity", warned ? 1 : 0);
+    s.ml.forEach(t => t.style.visibility = warned ? "visible" : "hidden");
+    if (o >= WARN && o < OVERS - 0.05) {
+      const p = v / o * OVERS; s.proj.setAttribute("d", `M${x(o)},${y(v)} L${x(OVERS)},${y(p)}`);
+    } else s.proj.setAttribute("d", "");
+    const left = OVERS - o, need = TARGET - v;
+    const proj = o > 0 ? v / o * OVERS : 0;
+    const f1 = n => n.toFixed(1);
+    if (swap < 0.5) {
+      dd[0].textContent = Math.round(v);
+      dd[1].textContent = f1(o);
+      dd[2].textContent = left > 0.05 ? f1(need / left) : "done";
+      dd[3].innerHTML = o >= OVERS ? `${Math.round(v)}<small>final</small>` : `${Math.round(proj)}<small>of 168</small>`;
+    } else {
+      const idx = v / TARGET * 100, m = o / OVERS * 12;
+      dd[0].textContent = f1(idx);
+      dd[1].textContent = MONTHS[clamp(Math.ceil(m) - 1, 0, 11)];
+      dd[2].textContent = 12 - m > 0.05 ? f1((100 - idx) / (12 - m)) : "done";
+      dd[3].innerHTML = `${f1(o >= OVERS ? idx : proj / TARGET * 100)}<small>of 100</small>`;
+    }
+    dd.forEach(n => n.style.opacity = swap > 0.35 && swap < 0.65 ? 0.25 : 1);
+  }
 
-<footer><div class="wrap">&copy; 2026 Jagadish Alavala &middot; Metric definitions follow Himanish Ganjoo, <a href="https://hganjoo.github.io/t20basics/" target="_blank">T20 Metrics: A Primer</a>. IPL 2008&ndash;2011 data from <a href="https://cricsheet.org" target="_blank">Cricsheet</a> (ODC-BY).</div></footer>
-</body></html>
+  const acts = [...document.querySelectorAll("[data-act='chase'], [data-act='swap']")].map(sec => {
+    const ws = sec.querySelector("[data-ws]");
+    return { sec, ws, o0: +sec.dataset.o0, o1: +sec.dataset.o1, swaps: sec.dataset.act === "swap",
+             s: build(ws.querySelector("[data-chart]")), dd: readout(ws.querySelector("[data-read]")), last: -1 };
+  });
+
+  function frame() {
+    for (const a of acts) {
+      const p = parseFloat(a.sec.style.getPropertyValue("--sc-p")) || 0;
+      if (p === a.last) continue; a.last = p;
+      let o, swap = 0;
+      if (a.swaps) { o = a.o0 + clamp(p / 0.3, 0, 1) * (a.o1 - a.o0); swap = 1 - ease(clamp((p - 0.34) / 0.26, 0, 1)); }
+      else { o = a.o0 + p * (a.o1 - a.o0); swap = 1; }
+      a.ws.style.setProperty("--swap", swap.toFixed(3));
+      paint(a.s, a.dd, o, swap);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // nav state + status bar
+  const status = document.querySelector("[data-status]");
+  const names = { chase: "Forecast", swap: "Forecast", break: "Forecast", work: "Work", cricket: "Cricket", methods: "Methods", brief: "Brief" };
+  const navKey = { chase: "chase", swap: "chase", break: "chase", work: "work", cricket: "cricket", methods: "methods", brief: "brief" };
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const k = e.target.dataset.act;
+      status.textContent = names[k];
+      document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === navKey[k] ? "true" : "false"));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("[data-act]").forEach(s => io.observe(s));
+
+  // the brief: compose an email in the visitor's own app
+  const form = document.getElementById("brief-form"), msg = document.getElementById("form-msg");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = form.q.value.trim(), n = form.n.value.trim(), o = form.o.value.trim();
+    if (!q || !n) { msg.dataset.state = "err"; msg.textContent = !q ? "Add a line about the decision first." : "Add your name so I know who to reply to."; (!q ? form.q : form.n).focus(); return; }
+    const body = `${q}\n\n${n}${o ? ", " + o : ""}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Brief from " + n)}&body=${encodeURIComponent(body)}`;
+    msg.dataset.state = "ok"; msg.textContent = "Your email app should now be open with the brief. It is not sent until you send it there.";
+  });
+})();
+</script>
+</body>
+</html>
